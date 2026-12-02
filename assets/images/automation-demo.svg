@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+  <rect width="800" height="560" fill="#e6ebe7"/>
+  <rect x="40" y="35" width="720" height="490" rx="3" fill="#f8faf8"/>
+  <rect x="40" y="35" width="720" height="42" fill="#121916"/>
+  <rect x="68" y="51" width="123" height="10" rx="4" fill="#e8eee8"/>
+  <circle cx="715" cy="56" r="4" fill="#47bc8a"/>
+  <text x="83" y="137" fill="#16845b" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2">AUTOMATION DEMO · PLACEHOLDER</text>
+  <text x="83" y="184" fill="#111714" font-family="Arial,sans-serif" font-size="30" font-weight="700">A helpful assistant,</text>
+  <text x="83" y="222" fill="#111714" font-family="Arial,sans-serif" font-size="30" font-weight="700">connected to your workflow.</text>
+  <rect x="83" y="263" width="180" height="110" rx="4" fill="#edf2ed" stroke="#d3ddd4"/>
+  <circle cx="122" cy="302" r="16" fill="#16845b"/><path d="M114 302h16m-8-8v16" stroke="#fff" stroke-width="2"/>
+  <text x="151" y="300" fill="#1b241e" font-family="Arial,sans-serif" font-size="11" font-weight="700">Visitor question</text>
+  <text x="105" y="345" fill="#647068" font-family="Arial,sans-serif" font-size="9">A clear, useful request</text>
+  <path d="M271 318h63" stroke="#16845b" stroke-width="2"/><path d="m329 312 8 6-8 6" fill="none" stroke="#16845b" stroke-width="2"/>
+  <rect x="345" y="263" width="180" height="110" rx="4" fill="#e5f1e9" stroke="#c1d9ca"/>
+  <circle cx="383" cy="302" r="16" fill="#16845b"/><path d="M377 303c0-7 12-9 12-1 0 5-6 5-6 10m0 4h.1" fill="none" stroke="#fff" stroke-width="2"/>
+  <text x="411" y="300" fill="#1b241e" font-family="Arial,sans-serif" font-size="11" font-weight="700">AI assistant</text>
+  <text x="366" y="345" fill="#647068" font-family="Arial,sans-serif" font-size="9">Relevant, bounded response</text>
+  <path d="M533 318h63" stroke="#16845b" stroke-width="2"/><path d="m591 312 8 6-8 6" fill="none" stroke="#16845b" stroke-width="2"/>
+  <rect x="607" y="263" width="110" height="110" rx="4" fill="#edf2ed" stroke="#d3ddd4"/>
+  <circle cx="659" cy="302" r="16" fill="#16845b"/><path d="m651 302 6 6 11-13" fill="none" stroke="#fff" stroke-width="2"/>
+  <text x="634" y="345" fill="#1b241e" font-family="Arial,sans-serif" font-size="10" font-weight="700">Next step</text>
+  <text x="82" y="439" fill="#647068" font-family="Arial,sans-serif" font-size="10">Replace this preview with a real project screenshot.</text>
+  <rect x="40" y="464" width="720" height="61" fill="#f0f3f0"/>
+  <text x="83" y="501" fill="#657068" font-family="Arial,sans-serif" font-size="10">Project detail, tools, and outcomes are placeholders until verified.</text>
+</svg>
