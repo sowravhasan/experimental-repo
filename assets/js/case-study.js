@@ -15,20 +15,23 @@ if (!study) {
       <p class="case-summary">${study.summary}</p>
     </header>
     <img class="case-cover" src="${study.image}" width="1200" height="600" fetchpriority="high" decoding="async" alt="${study.imageAlt}">
+    <section class="case-section case-context"><h2>Context</h2><p>${study.context}</p></section>
+    <section class="case-section"><h2>The problem</h2><p>${study.problem}</p></section>
     <section class="case-screenshots" aria-labelledby="screenshots-title">
       <h2 id="screenshots-title">Screenshots</h2>
       ${(study.screenshots || []).length
         ? `<div class="case-gallery">${study.screenshots.map((shot) => `<figure><img src="${shot.src}" width="900" height="620" loading="lazy" decoding="async" alt="${shot.alt}"><figcaption>${shot.caption || ""}</figcaption></figure>`).join("")}</div>`
-        : `<p class="article-placeholder">[PLACEHOLDER: Add approved screenshots of the finished project here. The cover image above is an illustration, not a live-site screenshot.]</p>`}
+        : `<p class="article-placeholder">${study.screenshotNote || "Project screenshots are not included in this case study."}</p>`}
     </section>
     <div class="case-body">
       <aside class="case-facts">
         <h2>Project details</h2>
-        <ul class="tag-list">${study.stack.map((item) => `<li>${item}</li>`).join("")}</ul>
+        <ul class="tag-list">${study.stack.length
+          ? study.stack.map((item) => `<li>${item}</li>`).join("")
+          : "<li>Technology details were not supplied.</li>"}</ul>
         <a class="text-link" href="/#contact">Discuss a similar project <span aria-hidden="true">↗</span></a>
       </aside>
       <div class="case-content">
-        <section class="case-section"><h2>The problem</h2><p>${study.challenge}</p></section>
         <section class="case-section"><h2>My role</h2><p>${study.role}</p></section>
         <section class="case-section"><h2>The approach</h2><ul>${study.approach.map((item) => `<li>${item}</li>`).join("")}</ul></section>
         <section class="case-section"><h2>The result</h2><p>${study.result}</p></section>

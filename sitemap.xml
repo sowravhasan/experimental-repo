@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sowravhasan.com/</loc></url>
-  <url><loc>https://sowravhasan.com/work/big-city-diner/</loc></url>
-  <url><loc>https://sowravhasan.com/work/projective-group/</loc></url>
-  <url><loc>https://sowravhasan.com/work/bd-tools/</loc></url>
-  <url><loc>https://sowravhasan.com/work/automation-demo/</loc></url>
-  <url><loc>https://sowravhasan.com/notes/choosing-a-cms.html</loc></url>
-  <url><loc>https://sowravhasan.com/notes/automation-first-steps.html</loc></url>
-  <url><loc>https://sowravhasan.com/cv.html</loc></url>
+  <url><loc>{{SITE_URL}}/</loc></url>
+  <url><loc>{{SITE_URL}}/work/big-city-diner/</loc></url>
+  <url><loc>{{SITE_URL}}/work/projective-group/</loc></url>
+  <url><loc>{{SITE_URL}}/work/bd-tools/</loc></url>
+  <url><loc>{{SITE_URL}}/cv.html</loc></url>
 </urlset>

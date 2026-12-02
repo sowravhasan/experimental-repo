@@ -1,0 +1,10 @@
+{
+  "name": "sowrav-hasan-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test functions/api/contact.test.mjs",
+    "generate:og": "python scripts/generate-og.py"
+  }
+}
