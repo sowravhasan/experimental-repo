@@ -105,6 +105,7 @@ function renderProjects(filter = "all") {
         <h3><a href="/projects/#${project.slug}">${project.title}</a></h3>
         <p>${project.cardLine}</p>
         <ul class="tag-list" aria-label="Project categories">${project.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul>
+        <a class="button button-small button-outline project-visit" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" aria-label="View live project: ${project.title}">View live project <span aria-hidden="true">↗</span></a>
       </div>
     </article>
   `).join("");
@@ -150,7 +151,7 @@ function renderFaqs() {
 }
 
 function configureContact() {
-  document.querySelector("#location-label").textContent = config.location;
+  document.querySelector("#availability-content").textContent = config.availability?.status || "Available for new projects";
   const emailBlock = document.querySelector("#email-block");
   const fallback = document.querySelector("#form-email-fallback");
   emailBlock.hidden = !validEmail;
@@ -189,11 +190,6 @@ function updateLocalTime() {
   document.querySelector("#local-time").textContent = [
     `Based in Bangladesh, local time ${time} (UTC+6)`,
     responseTime && `Usually replies within ${responseTime}`
-  ].filter(Boolean).join(" · ");
-  document.querySelector("#availability-content").textContent = [
-    config.availability?.status,
-    `Local time ${time} (UTC+6)`,
-    responseTime && `Replies within ${responseTime}`
   ].filter(Boolean).join(" · ");
 }
 
@@ -328,18 +324,18 @@ menuToggle.addEventListener("click", () => {
     if (primaryNav.classList.contains("is-open")) primaryNav.querySelector("a")?.focus();
   }, 0);
 });
-primaryNav.querySelectorAll("a[href^='#']").forEach((link) => link.addEventListener("click", () => closeMenu()));
+primaryNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => closeMenu()));
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") closeMenu(true);
   if (event.key !== "Tab" || menuToggle.getAttribute("aria-expanded") !== "true") return;
-  const focusable = [...primaryNav.querySelectorAll("a[href]:not([hidden])")];
+  const focusable = [menuToggle, ...primaryNav.querySelectorAll("a[href]:not([hidden])")];
   if (!focusable.length) return;
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
-  if (event.shiftKey && document.activeElement === first) {
+  if (event.shiftKey && (document.activeElement === first || !focusable.includes(document.activeElement))) {
     event.preventDefault();
     last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
+  } else if (!event.shiftKey && (document.activeElement === last || !focusable.includes(document.activeElement))) {
     event.preventDefault();
     first.focus();
   }

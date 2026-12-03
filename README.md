@@ -7,7 +7,7 @@ A static portfolio for Cloudflare Pages. The build pre-renders project cards, th
 - **Identity, links, location, availability, SEO image paths, analytics, and verification:** `assets/site-config.json`
 - **Projects, services, skills, and FAQ copy:** `assets/js/content.js`
 - **Page layout:** `index.html`, `projects/index.html`, `cv/index.html`, and `privacy/index.html`
-- **Brand mark and wordmark:** `assets/images/logo-mark.svg` and `assets/images/logo-wordmark.svg`
+- **Brand mark and favicon:** `assets/images/logo-mark.svg` and `assets/images/favicon.svg`. The root `favicon.svg` mirrors the updated favicon mark.
 
 Keep optional links empty to hide them. Set `availability.responseTime` to the response window you can meet. Set `searchConsoleVerification` to the value Google provides, or leave it empty to omit the verification tag. Keep the analytics domain empty to leave analytics and its consent prompt disabled.
 Replace the `features.currentFocus.text` confirmation marker when you know what you want to say. The portrait stays disabled until you provide a photo.

@@ -1,7 +1,7 @@
 import { access, cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { projects } from "../assets/js/content.js";
+import { projects, services, skillGroups, faqs } from "../assets/js/content.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist");
@@ -41,8 +41,36 @@ function renderProjectCards() {
         <h3><a href="/projects/#${project.slug}">${escapeHtml(project.title)}</a></h3>
         <p>${escapeHtml(project.cardLine)}</p>
         <ul class="tag-list" aria-label="Project categories">${project.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>
+        <a class="button button-small button-outline project-visit" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View live project: ${escapeHtml(project.title)}">View live project <span aria-hidden="true">↗</span></a>
       </div>
     </article>`).join("\n");
+}
+
+function renderServiceCards() {
+  return services.map((service) => `
+    <article class="service-card reveal">
+      <span class="service-number">${escapeHtml(service.number)}</span>
+      <h3>${escapeHtml(service.title)}</h3>
+      <p class="service-problem">${escapeHtml(service.problem)}</p>
+      <p class="service-deliverable">${escapeHtml(service.deliverable)}</p>
+      <a class="text-link" href="#contact" data-whatsapp-service="${escapeHtml(service.title)}">Discuss this <span aria-hidden="true">↗</span></a>
+    </article>`).join("");
+}
+
+function renderSkillGroups() {
+  return skillGroups.map((group) => `
+    <div class="skill-group reveal">
+      <h3>${escapeHtml(group.title)}</h3>
+      <ul class="tag-list">${group.items.map((skill) => `<li>${escapeHtml(skill)}</li>`).join("")}</ul>
+    </div>`).join("");
+}
+
+function renderFaqItems() {
+  return faqs.map((item) => `
+    <details class="faq-item">
+      <summary>${escapeHtml(item.question)}</summary>
+      <p>${escapeHtml(item.answer)}</p>
+    </details>`).join("");
 }
 
 function renderProjectNavigation() {
@@ -59,20 +87,24 @@ function renderProjectSections() {
       <section class="project-detail reveal" id="${project.slug}" data-project-section aria-labelledby="${project.slug}-title">
         <p class="eyebrow">${escapeHtml(project.categoryLabel)} · ${String(index + 1).padStart(2, "0")} of ${String(projects.length).padStart(2, "0")}</p>
         <h2 id="${project.slug}-title">${escapeHtml(project.title)}</h2>
+        <p class="project-detail-intro">${escapeHtml(project.cardLine)}</p>
         <ul class="tag-list project-detail-tags" aria-label="Project categories">${project.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>
+        <div class="project-detail-visit"><a class="button button-dark" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">View live project <span aria-hidden="true">↗</span></a></div>
         <button class="project-lightbox" type="button" data-lightbox aria-label="Enlarge image: ${escapeHtml(project.title)}">
           ${projectPicture(project)}
           <span>Enlarge image <span aria-hidden="true">↗</span></span>
         </button>
         <div class="project-detail-copy">
           <div class="project-fact"><h3>Overview</h3><p>${escapeHtml(project.overview)}</p></div>
-          <div class="project-fact"><h3>What it does</h3><ul>${whatItDoes}</ul></div>
+          <div class="project-fact"><h3>Project goal</h3><p>${escapeHtml(project.projectGoal)}</p></div>
+          <div class="project-fact"><h3>Who it serves</h3><p>${escapeHtml(project.targetAudience)}</p></div>
+          <div class="project-fact"><h3>Visitor journey</h3><p>${escapeHtml(project.visitorJourney)}</p></div>
+          <div class="project-fact"><h3>Delivery focus</h3><p>${escapeHtml(project.deliveryFocus)}</p></div>
+          <div class="project-fact"><h3>What visitors can do</h3><ul>${whatItDoes}</ul></div>
           <div class="project-fact"><h3>My role</h3><p>${escapeHtml(project.role)}</p></div>
-          <div class="project-fact"><h3>Stack</h3><p>${project.stack.map(escapeHtml).join(", ")}</p></div>
           ${result}
           <div class="project-actions">
-            <a class="button button-dark" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" data-whatsapp-project="${escapeHtml(project.title)}" href="#contact">Ask about a project like this <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" data-whatsapp-project="${escapeHtml(project.title)}" href="#contact">Discuss a similar project <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <nav class="project-neighbors" aria-label="Project navigation">
@@ -95,7 +127,7 @@ const personSchema = {
   description: config.description,
   address: { "@type": "PostalAddress", addressCountry: "BD" },
   sameAs: [config.links?.linkedin, config.links?.instagram].filter(Boolean),
-  knowsAbout: ["Web development", "WordPress", "AI solutions", "Workflow automation", "CMS", "Analytics and SEO"]
+  knowsAbout: ["Responsive web development", "WordPress development", "Web applications", "JavaScript", "TypeScript", "AI feature integration", "Workflow automation", "Analytics and SEO"]
 };
 const websiteSchema = { "@context": "https://schema.org", "@type": "WebSite", name: config.name, url: `${baseUrl}/` };
 
@@ -122,7 +154,7 @@ function getSchemas(pathname) {
       "@context": "https://schema.org",
       "@type": "CreativeWork",
       name: project.title,
-      description: project.cardLine,
+      description: project.overview,
       url: `${baseUrl}/projects/#${project.slug}`,
       image: `${baseUrl}${project.image}`,
       sameAs: project.liveUrl,
@@ -184,6 +216,9 @@ for (const item of ["index.html", "404.html", "cv", "projects", "privacy", "asse
 const homePath = path.join(output, "index.html");
 let homeHtml = await readFile(homePath, "utf8");
 homeHtml = homeHtml.replace("<!-- PROJECT_CARDS -->", renderProjectCards());
+homeHtml = homeHtml.replace("<!-- SERVICE_CARDS -->", renderServiceCards());
+homeHtml = homeHtml.replace("<!-- SKILL_GROUPS -->", renderSkillGroups());
+homeHtml = homeHtml.replace("<!-- FAQ_ITEMS -->", renderFaqItems());
 await writeFile(homePath, homeHtml);
 
 const projectsPath = path.join(output, "projects", "index.html");
