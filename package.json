@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test functions/api/contact.test.mjs",
-    "generate:og": "python scripts/generate-og.py"
+    "generate:og": "python scripts/generate-assets.py",
+    "generate:assets": "python scripts/generate-assets.py"
   }
 }

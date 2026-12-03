@@ -1,75 +1,124 @@
 # Sowrav Hasan portfolio
 
-Static, accessible portfolio with a Cloudflare Pages Function for contact delivery. The build has no Node dependencies. Local fonts and the PNG social preview are included.
+A static portfolio for Cloudflare Pages. The build pre-renders project cards, the five full project details, page metadata, JSON-LD, and the sitemap. The site uses small vanilla JavaScript modules for filters, theme selection, contact behavior, scrollspy, and accessible interactions.
 
-## Configure the site
+## Edit the site
 
-Edit [`assets/site-config.json`](assets/site-config.json), the single public site configuration:
+- **Identity, links, location, availability, SEO image paths, analytics, and verification:** `assets/site-config.json`
+- **Projects, services, skills, and FAQ copy:** `assets/js/content.js`
+- **Page layout:** `index.html`, `projects/index.html`, `cv/index.html`, and `privacy/index.html`
+- **Brand mark and wordmark:** `assets/images/logo-mark.svg` and `assets/images/logo-wordmark.svg`
 
-- `baseUrl`: current site origin. Use `https://sowravhasan.pages.dev` for the Pages subdomain or change to your custom HTTPS domain before building.
-- `links.email`, `linkedin`, `github`, `whatsapp`, and `booking`: your real public contact destinations. Empty values are omitted from the page.
-- `availability.status`, `availability.responseTime`, and `timezone`: keep these accurate. The response-time value is optional and is hidden when empty.
-- `turnstileSiteKey`: public Turnstile site key. Keep the matching secret in a Cloudflare Pages secret, never in this file.
-- `analytics.domain`: leave empty to keep analytics and its consent prompt disabled. Add the exact Plausible site domain to enable consent-gated analytics.
-- `features.portrait` and `features.currentFocus`: keep disabled until you have a real image or text. `features.notes` stays false because no articles are published.
-- `ogImage` and `accentColor`: used by the social image generator.
+Keep optional links empty to hide them. Set `availability.responseTime` to the response window you can meet. Set `searchConsoleVerification` to the value Google provides, or leave it empty to omit the verification tag. Keep the analytics domain empty to leave analytics and its consent prompt disabled.
+Replace the `features.currentFocus.text` confirmation marker when you know what you want to say. The portrait stays disabled until you provide a photo.
 
-Edit project, service, FAQ, engagement, skill, and case-study copy in `assets/js/content.js`. The testimonials array stays hidden unless an item includes a real quote, name, role, and `permissionToPublish: true`.
+Project image originals live in `assets/images/projects/`. The build uses AVIF and WebP files at 600px and 1200px widths when available, with each original PNG as a fallback. Re-run the asset generator after replacing an original.
 
-The service timeline ranges are initial estimates. Confirm them against your actual working capacity before publishing.
+## Brand note
 
-## Contact delivery and spam protection
+- **Light palette:** paper `#FAFAF9`, ink `#0B0B0C`, muted text `#555752`, emerald `#16845B`.
+- **Dark palette:** paper `#0B0B0C`, raised surface `#1C1E1C`, text `#FAFAF9`, emerald `#47BC8A`.
+- **Typography:** Space Grotesk for headings and wordmark, Inter for body text. Body text is 16px, small labels are 11px to 14px, section headings scale from about 38px to 70px, and the hero headline scales to about 109px on wide screens.
+- **Spacing:** use the 8px base rhythm. Common steps are 8, 16, 24, 32, 48, 64, and 96px.
+- **Logo clear space:** leave at least one quarter of the mark width clear on every side. Keep the mark and wordmark at their original proportions.
+- **Do:** use the one-color emerald mark on light or dark neutral fields; keep it crisp and give it room.
+- **Do not:** add gradients, shadows, outlines, extra colors, or distort the mark. Do not place it on a busy image.
 
-The form posts to `/api/contact`, handled by `functions/api/contact.js`. It requires Cloudflare Turnstile verification and sends plain-text email through Resend. The honeypot is an additional check. The form does not report success unless the email provider accepts the message.
+`assets/images/logo-wordmark.svg` uses Space Grotesk as its preferred font. The website wordmark uses the same local font in HTML.
 
-1. Create a Turnstile widget for both your `pages.dev` hostname and custom domain. Set its public key in `assets/site-config.json`.
-2. Verify a sender domain in Resend.
-3. In Cloudflare Pages project settings, add these environment variables. Keep them as encrypted secrets where supported:
-   - `RESEND_API_KEY`
-   - `CONTACT_TO_EMAIL`
-   - `CONTACT_FROM_EMAIL` (must use the verified sender domain)
-   - `TURNSTILE_SECRET_KEY`
-4. Deploy, complete a real form submission, and confirm the message arrives. Test an invalid challenge and missing mail configuration too.
-5. Add your email in site config so the direct email fallback is available.
+## Generate assets, build, and test
 
-For local Pages Function testing, copy `functions/.dev.vars.example` to `.dev.vars`, fill it with local test values, then run `npx wrangler pages dev dist`. Never commit `.dev.vars` or production keys.
-
-## Build, test, and preview
+The asset generator requires Python and Pillow with WebP and AVIF support. Run:
 
 ```powershell
+npm run generate:assets
 npm test
-npm run generate:og
 npm run build
 ```
 
-`npm run build` writes the deployable static pages to `dist/`, resolves canonical and Open Graph URLs from `assets/site-config.json`, and writes Person, WebSite, and ProfessionalService JSON-LD into each page. `npm run generate:og` requires Python and Pillow; it generates the 1200 x 630 PNG from the config name, headline, and accent color.
+The generator creates:
 
-To preview static files locally:
+- SVG brand mark and source favicon are kept in the repository.
+- `favicon.ico`, `apple-touch-icon.png`, 192px and 512px PWA icons.
+- 1200x630 OG images for the site, Projects, and CV pages.
+- 1500x500 LinkedIn and 1080x1080 Instagram templates.
+- 600px and 1200px AVIF and WebP versions of each project image.
+
+The build writes the Cloudflare Pages output to `dist/`. To preview static pages locally:
 
 ```powershell
 python -m http.server 8000 --directory dist
 ```
 
-The contact API requires a Cloudflare Pages runtime, not Python's static server.
+The contact API requires the Cloudflare Pages runtime. A local static server cannot exercise the Function.
 
-## Deploy to Cloudflare Pages
+## Contact form and Cloudflare Pages
 
-1. Set the build command to `npm run build`.
-2. Set the build output directory to `dist`.
-3. Set the environment variables and Turnstile hostnames described above.
-4. Add the custom domain in Cloudflare Pages. Update `baseUrl` in `assets/site-config.json`, regenerate the OG image, and rebuild before switching canonical URLs.
-5. Run a production form test after deployment.
+The form submits to `/api/contact`, handled by `functions/api/contact.js`. With a valid Turnstile site key and the required Cloudflare secrets, the Function validates the challenge and sends the enquiry through Resend. If Turnstile is not configured, submitting the form opens a prefilled email as a fallback. The page also shows direct email and WhatsApp links.
 
-The `_headers` file sets browser security headers and allows the Turnstile and consented Plausible resources used by the site.
+1. Create a Cloudflare Turnstile widget for the deployed hostname and set its public key in `assets/site-config.json`.
+2. Verify a sender domain in Resend.
+3. Add these values to Cloudflare Pages settings as secrets:
+   - `RESEND_API_KEY`
+   - `CONTACT_TO_EMAIL`
+   - `CONTACT_FROM_EMAIL` using the verified sender domain
+   - `TURNSTILE_SECRET_KEY`
+4. Deploy and test a successful message, a failed/expired challenge, and the email fallback.
+5. To test locally, copy `functions/.dev.vars.example` to `.dev.vars`, use test credentials, and run `npx wrangler pages dev dist`. Never commit `.dev.vars` or production keys.
 
-## Before launch
+Cloudflare Pages settings:
 
-- Add your real email, LinkedIn, GitHub, and WhatsApp URLs in `assets/site-config.json`. Booking remains hidden unless configured.
-- Confirm availability, timezone, response time, and the estimated service ranges.
-- Add the Turnstile site key and Cloudflare secrets. Verify a real email delivery.
-- Replace illustrative project covers with approved screenshots when available. They are labelled as illustrations and are not represented as delivered screenshots.
-- Add a real portrait or current-focus text only if desired, then enable its feature flag.
-- Keep Notes disabled until finished articles are ready. Keep testimonials empty until you have explicit permission to publish each complete quote.
-- Verify canonical URLs and sitemap after the build. Submit `https://YOUR-DOMAIN/sitemap.xml` in Google Search Console.
-- Test Open Graph preview on LinkedIn and WhatsApp after deployment. Confirm the preview image is 1200 x 630.
-- Run Lighthouse on mobile and check keyboard navigation and both color themes before launch.
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Set the Function secrets above, then test the live form after deployment.
+
+The `_headers` file sets security policy and cache headers. The CSP allows only the local site, Turnstile, and optional consented Plausible resources.
+
+## Search and launch checklist
+
+- [ ] Confirm every `[CONFIRM]` item listed below and replace it in project/FAQ/config copy.
+- [ ] Set the exact Search Console verification value in `assets/site-config.json`.
+- [ ] Deploy and submit `https://sowravhasan.pages.dev/sitemap.xml` in Google Search Console.
+- [ ] Check the Home, Projects, and CV OG cards in LinkedIn, WhatsApp, and Facebook preview tools.
+- [ ] Test the contact form and its direct-email fallback.
+- [ ] Test general and project-specific WhatsApp links on a phone.
+- [ ] Test at 320, 375, 768, 1024, 1440, and 1920 CSS pixels in light and dark themes.
+- [ ] Run Lighthouse on mobile for Home, Projects, and CV. The target is 95+ for Performance, Accessibility, Best Practices, and SEO. Record the actual report after deployment; no Lighthouse result is claimed here.
+- [ ] Keyboard-test the mobile navigation, project image lightbox, FAQ, form, theme switch, and skip link. Check reduced-motion behavior.
+
+### Items to confirm before launch
+
+1. Availability response window: `availability.responseTime` currently reads `[CONFIRM] hours`.
+2. American Green Solutions role: `[CONFIRM: design, development, SEO, content]`.
+3. American Green Solutions stack: `[CONFIRM]`.
+4. Libsys Inc role: `[CONFIRM]`.
+5. Libsys Inc specific technologies: `[CONFIRM: specific technologies]`.
+6. BD Bill Calculator JavaScript stack item: `[CONFIRM]`.
+7. BD CGPA Calculator stack: `[CONFIRM]`.
+8. Health Calculator Pro stack: `[CONFIRM]`.
+9. FAQ answer: `[CONFIRM: describe how you scope and price work.]`
+10. FAQ answer: `[CONFIRM: share a typical timeline or explain how you estimate one.]`
+11. FAQ answer: `[CONFIRM: name your preferred communication channels and response pattern.]`
+12. FAQ answer: `[CONFIRM: explain your revision process.]`
+13. FAQ answer: `[CONFIRM: describe available post-launch support.]`
+14. About section: `[CONFIRM: what are you currently working toward?]`
+
+Project result rows are omitted until real outcomes are supplied. No client metrics or outcomes have been added.
+
+## Cross-site consistency checklist
+
+Report only. This portfolio update does not edit the five separate project websites.
+
+- Replace references to `sowravhasan.github.io` and `sowravhasan.vercel.app` with `https://sowravhasan.pages.dev/`.
+- Use LinkedIn `https://www.linkedin.com/in/sowrav-hasan/`.
+- Use Instagram `https://www.instagram.com/sowravhasan.dev/`.
+- Use email `sowravhasan101@gmail.com`.
+- Use WhatsApp `https://wa.me/8801322950072`.
+- Replace fixed footer years, including 2025 and 2026, with the current year generated automatically. The current year is 2026.
+
+## Audit of the starting portfolio
+
+- **Critical:** the old homepage and CV still presented Big City Diner and Projective Group as portfolio work, the sitemap linked to retired `/work/` routes, and the site lacked the requested five detailed project sections. Replaced that work with the five supplied projects and the `/projects/` page.
+- **Important:** identity links were blank, the WhatsApp and Instagram destinations were missing, the contact form could not be used without a configured Turnstile key and had no functional email-compose fallback, and the availability text was not a live local clock. Centralized identity data and added the fallback and live time display.
+- **Important:** the previous CV used `/cv.html`, the project details lived on multiple stale URLs, and page-specific Project and CV social images were absent. Added clean `/cv/`, `/projects/`, and `/privacy/` pages with page metadata and generated social images.
+- **Nice to have:** the existing neutral theme, typography, and accessible base styles were a good start. Added a consistent geometric identity, animated flow illustration, tech marquee, project filtering, scroll progress, focus-trapped mobile menu, scrollspy, reduced-motion handling, and keyboard-accessible image preview.

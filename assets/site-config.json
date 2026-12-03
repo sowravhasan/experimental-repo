@@ -2,18 +2,18 @@
   "baseUrl": "https://sowravhasan.pages.dev",
   "name": "Sowrav Hasan",
   "headline": "AI Solutions Specialist | Web Developer | CMS & Automation",
-  "description": "I build websites, AI features, and workflow automations for small and growing businesses.",
-  "location": "Bangladesh",
+  "description": "Web developer and WordPress developer building websites, AI solutions, and workflow automation for businesses in Bangladesh and worldwide.",
+  "location": "Bangladesh, working remotely worldwide",
   "timezone": "Asia/Dhaka",
   "availability": {
     "status": "Open to new projects",
-    "responseTime": ""
+    "responseTime": "[CONFIRM] hours"
   },
   "links": {
-    "email": "",
-    "linkedin": "",
-    "github": "",
-    "whatsapp": "",
+    "email": "sowravhasan101@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/sowrav-hasan/",
+    "instagram": "https://www.instagram.com/sowravhasan.dev/",
+    "whatsapp": "https://wa.me/8801322950072",
     "booking": ""
   },
   "features": {
@@ -23,12 +23,13 @@
       "alt": ""
     },
     "currentFocus": {
-      "enabled": false,
-      "text": ""
+      "enabled": true,
+      "text": "[CONFIRM: what are you currently working toward?]"
     },
     "notes": false
   },
   "turnstileSiteKey": "",
+  "searchConsoleVerification": "",
   "analytics": {
     "provider": "plausible",
     "domain": ""

@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{SITE_URL}}/</loc></url>
-  <url><loc>{{SITE_URL}}/work/big-city-diner/</loc></url>
-  <url><loc>{{SITE_URL}}/work/projective-group/</loc></url>
-  <url><loc>{{SITE_URL}}/work/bd-tools/</loc></url>
-  <url><loc>{{SITE_URL}}/cv.html</loc></url>
+  <url><loc>{{SITE_URL}}/projects/</loc></url>
+  <url><loc>{{SITE_URL}}/cv/</loc></url>
+  <url><loc>{{SITE_URL}}/privacy/</loc></url>
 </urlset>

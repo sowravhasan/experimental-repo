@@ -1,33 +1,122 @@
-import { projects, services, skillGroups, testimonials, engagementOptions, faqs } from "./content.js";
-
-document.documentElement.classList.add("has-js");
+import { projects, services, skillGroups, faqs } from "./content.js";
 
 const configResponse = await fetch("/assets/site-config.json");
 if (!configResponse.ok) throw new Error(`Could not load site configuration: ${configResponse.status}`);
 const config = await configResponse.json();
-
+document.documentElement.classList.add("has-js");
+const email = config.links?.email || "";
+const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+const whatsappUrl = config.links?.whatsapp || "";
+const defaultWhatsAppMessage = "Hi Sowrav, I found your portfolio and would like to discuss a project.";
 const projectGrid = document.querySelector("#project-grid");
 const serviceGrid = document.querySelector("#service-grid");
 const skillsList = document.querySelector("#skills-list");
+const form = document.querySelector(".contact-form");
+let revealObserver;
 let turnstileReady = false;
 
+function isHttpUrl(value) {
+  try { return ["https:", "http:"].includes(new URL(value).protocol); }
+  catch { return false; }
+}
+
+function whatsappHref(message = defaultWhatsAppMessage) {
+  if (!isHttpUrl(whatsappUrl)) return "";
+  const url = new URL(whatsappUrl);
+  return `${url.origin}${url.pathname}?text=${encodeURIComponent(message)}`;
+}
+
+function configureWhatsApp() {
+  const href = whatsappHref();
+  document.querySelectorAll('[data-whatsapp="general"]').forEach((link) => {
+    if (href) {
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    } else {
+      link.hidden = true;
+    }
+  });
+  document.querySelectorAll("[data-whatsapp-project]").forEach((link) => {
+    const message = `Hi Sowrav, I found your portfolio and would like to discuss a project like ${link.dataset.whatsappProject}.`;
+    const projectHref = whatsappHref(message);
+    if (projectHref) {
+      link.href = projectHref;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    } else {
+      link.hidden = true;
+    }
+  });
+  document.querySelectorAll("[data-whatsapp-service]").forEach((link) => {
+    const message = `Hi Sowrav, I would like to discuss ${link.dataset.whatsappService}.`;
+    const serviceHref = whatsappHref(message);
+    if (serviceHref) {
+      link.href = serviceHref;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    } else {
+      link.hidden = true;
+    }
+  });
+}
+
+function configureSocialLinks(root, includeEmail = false) {
+  const definitions = [
+    ["linkedin", "LinkedIn"],
+    ["instagram", "Instagram"],
+    ["whatsapp", "WhatsApp"]
+  ];
+  const fragment = document.createDocumentFragment();
+  for (const [key, label] of definitions) {
+    const url = config.links?.[key] || "";
+    if (!isHttpUrl(url)) continue;
+    const link = document.createElement("a");
+    link.href = new URL(url).href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    fragment.append(link);
+  }
+  if (includeEmail && validEmail) {
+    const link = document.createElement("a");
+    link.href = `mailto:${email}`;
+    link.textContent = "Email";
+    fragment.prepend(link);
+  }
+  root.replaceChildren(fragment);
+  root.hidden = !root.childElementCount;
+}
+
 function renderProjects(filter = "all") {
-  const visibleProjects = projects.filter((project) => filter === "all" || project.category === filter);
-  projectGrid.innerHTML = visibleProjects.map((project) => `
+  const visible = projects.filter((project) => filter === "all" || project.category === filter);
+  projectGrid.innerHTML = visible.map((project) => `
     <article class="project-card reveal">
-      <a class="project-image-link" href="${project.href}" aria-label="View case study: ${project.title}">
-        <img src="${project.image}" width="800" height="560" loading="lazy" decoding="async" alt="${project.alt}">
+      <a class="project-image-link" href="/projects/#${project.slug}" aria-label="View project details: ${project.title}">
+        <picture>
+          <source type="image/avif" srcset="${project.imageBase}-600.avif 600w, ${project.imageBase}-1200.avif 1200w" sizes="(max-width: 600px) 100vw, 50vw">
+          <source type="image/webp" srcset="${project.imageBase}-600.webp 600w, ${project.imageBase}-1200.webp 1200w" sizes="(max-width: 600px) 100vw, 50vw">
+          <img src="${project.image}" width="1200" height="750" loading="lazy" decoding="async" alt="${project.alt}">
+        </picture>
         <span class="project-open" aria-hidden="true">↗</span>
       </a>
       <div class="project-card-body">
-        <div class="project-meta"><span>${project.categoryLabel}</span>${project.featured ? "<span>Client project</span>" : ""}</div>
-        <h3><a href="${project.href}">${project.title}</a></h3>
-        <p>${project.outcome}</p>
-        <p class="project-role"><span>Role</span> ${project.role}</p>
-        <ul class="tag-list" aria-label="Technologies">${project.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul>
+        <div class="project-meta"><span>${project.categoryLabel}</span></div>
+        <h3><a href="/projects/#${project.slug}">${project.title}</a></h3>
+        <p>${project.cardLine}</p>
+        <ul class="tag-list" aria-label="Project categories">${project.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul>
       </div>
     </article>
   `).join("");
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    projectGrid.querySelectorAll(".project-image-link").forEach((link) => {
+      link.addEventListener("pointermove", (event) => {
+        const bounds = link.getBoundingClientRect();
+        link.style.setProperty("--pointer-x", `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
+        link.style.setProperty("--pointer-y", `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
+      });
+    });
+  }
   observeReveals(projectGrid);
 }
 
@@ -38,24 +127,11 @@ function renderServices() {
       <h3>${service.title}</h3>
       <p class="service-problem">${service.problem}</p>
       <p class="service-deliverable">${service.deliverable}</p>
-      <p class="service-timeline"><span>Typical timeline</span>${service.timeline}</p>
-      <a class="text-link" href="#contact" data-project-type="${service.type}">Discuss this <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="#contact" data-whatsapp-service="${service.title}">Discuss this <span aria-hidden="true">↗</span></a>
     </article>
   `).join("");
-}
-
-function renderTestimonials() {
-  const approved = testimonials.filter((item) =>
-    item.quote?.trim() && item.name?.trim() && item.role?.trim() && item.permissionToPublish === true
-  );
-  if (!approved.length) return;
-  document.querySelector(".section-testimonials").hidden = false;
-  document.querySelector("#testimonials-grid").innerHTML = approved.map((item) => `
-    <figure class="testimonial-card">
-      <blockquote>${item.quote}</blockquote>
-      <figcaption><strong>${item.name}</strong><span>${item.role}</span></figcaption>
-    </figure>
-  `).join("");
+  configureWhatsApp();
+  observeReveals(serviceGrid);
 }
 
 function renderSkills() {
@@ -67,123 +143,66 @@ function renderSkills() {
   `).join("");
 }
 
-function renderEngagement() {
-  document.querySelector("#engagement-options").innerHTML = engagementOptions.map((option) => `
-    <article class="engagement-card">
-      <h3>${option.title}</h3><p>${option.description}</p>
-    </article>
-  `).join("");
-}
-
 function renderFaqs() {
   document.querySelector("#faq-list").innerHTML = faqs.map((item) => `
     <details class="faq-item"><summary>${item.question}</summary><p>${item.answer}</p></details>
   `).join("");
 }
 
-function isValidExternalUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
-
-function renderSocialLinks(root, includeEmail = false) {
-  const definitions = [
-    ["linkedin", "LinkedIn"],
-    ["github", "GitHub"],
-    ["whatsapp", "WhatsApp"]
-  ];
-  const fragment = document.createDocumentFragment();
-  for (const [key, label] of definitions) {
-    const url = config.links[key] || "";
-    if (!isValidExternalUrl(url)) continue;
-    const link = document.createElement("a");
-    link.href = new URL(url).href;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = label;
-    fragment.append(link);
-  }
-  if (includeEmail && config.links.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.links.email)) {
-    const link = document.createElement("a");
-    link.href = `mailto:${config.links.email}`;
-    link.textContent = "Email";
-    fragment.prepend(link);
-  }
-  root.replaceChildren(fragment);
-  root.hidden = !root.childElementCount;
-}
-
 function configureContact() {
-  const email = config.links.email || "";
-  const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  document.querySelector("#location-label").textContent = config.location;
   const emailBlock = document.querySelector("#email-block");
-  emailBlock.hidden = !emailIsValid;
   const fallback = document.querySelector("#form-email-fallback");
-  fallback.hidden = !emailIsValid;
-  if (emailIsValid) {
-    const link = document.querySelector("#email-link");
-    link.href = `mailto:${email}`;
-    link.textContent = email;
+  emailBlock.hidden = !validEmail;
+  fallback.hidden = !validEmail;
+  if (validEmail) {
+    const emailLink = document.querySelector("#email-link");
+    emailLink.href = `mailto:${email}`;
+    emailLink.textContent = email;
     fallback.href = `mailto:${email}`;
+  } else {
+    document.querySelector("#form-fallback-copy").hidden = true;
   }
 
-  renderSocialLinks(document.querySelector("#social-links"));
-  renderSocialLinks(document.querySelector("#footer-social-links"), true);
-
-  const booking = document.querySelector("#booking-link");
-  if (isValidExternalUrl(config.links.booking || "")) {
-    booking.href = config.links.booking;
-    booking.hidden = false;
-  }
-
-  const availability = document.querySelector("#availability-content");
-  const details = [config.availability?.status, config.timezone && `Timezone: ${config.timezone}`, config.availability?.responseTime && `Typical response: ${config.availability.responseTime}`].filter(Boolean);
-  availability.textContent = details.join(" · ");
-  availability.hidden = details.length === 0;
+  configureSocialLinks(document.querySelector("#social-links"));
+  configureSocialLinks(document.querySelector("#footer-social-links"));
 
   const focus = config.features?.currentFocus;
-  const focusSection = document.querySelector("#current-focus");
   if (focus?.enabled && focus.text?.trim()) {
+    const focusSection = document.querySelector("#current-focus");
     focusSection.hidden = false;
     focusSection.querySelector("[data-focus-text]").textContent = focus.text.trim();
   }
 
-  const portrait = config.features?.portrait;
-  const portraitSection = document.querySelector("#portrait-slot");
-  if (portrait?.enabled && portrait.src && portrait.alt) {
-    const image = document.createElement("img");
-    image.src = portrait.src;
-    image.alt = portrait.alt;
-    image.width = 600;
-    image.height = 700;
-    image.loading = "lazy";
-    image.decoding = "async";
-    portraitSection.replaceChildren(image);
-    portraitSection.hidden = false;
-  }
+  const verification = document.querySelector('meta[name="google-site-verification"]');
+  if (config.searchConsoleVerification?.trim()) verification.content = config.searchConsoleVerification.trim();
+}
 
-  const projectType = document.querySelector("#project-type");
-  document.querySelectorAll("[data-project-type]").forEach((link) => {
-    link.addEventListener("click", () => { projectType.value = link.dataset.projectType; });
-  });
+function updateLocalTime() {
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: config.timezone || "Asia/Dhaka",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).format(new Date());
+  const responseTime = config.availability?.responseTime;
+  document.querySelector("#local-time").textContent = [
+    `Based in Bangladesh, local time ${time} (UTC+6)`,
+    responseTime && `Usually replies within ${responseTime}`
+  ].filter(Boolean).join(" · ");
+  document.querySelector("#availability-content").textContent = [
+    config.availability?.status,
+    `Local time ${time} (UTC+6)`,
+    responseTime && `Replies within ${responseTime}`
+  ].filter(Boolean).join(" · ");
 }
 
 function configureTurnstile() {
-  const siteKey = config.turnstileSiteKey;
-  const form = document.querySelector(".contact-form");
+  const siteKey = config.turnstileSiteKey?.trim();
+  if (!siteKey) return;
   const submit = form.querySelector('[type="submit"]');
   const feedback = form.querySelector(".form-feedback");
-  if (!siteKey) {
-    submit.disabled = true;
-    feedback.textContent = "The secure contact form is not configured yet.";
-    feedback.classList.add("is-error");
-    return;
-  }
-
+  submit.disabled = true;
   const script = document.createElement("script");
   script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
   script.async = true;
@@ -196,14 +215,14 @@ function configureTurnstile() {
       "error-callback": () => {
         turnstileReady = false;
         submit.disabled = true;
-        feedback.textContent = "Spam protection could not load. Please try again or email me directly.";
+        feedback.textContent = "Spam protection could not load. Please use the email fallback.";
         feedback.classList.add("is-error");
       }
     });
   };
   script.onerror = () => {
     submit.disabled = true;
-    feedback.textContent = "Spam protection could not load. Please try again or email me directly.";
+    feedback.textContent = "Spam protection could not load. Please use the email fallback.";
     feedback.classList.add("is-error");
   };
   document.head.append(script);
@@ -235,7 +254,6 @@ function configureAnalytics() {
   });
 }
 
-let revealObserver;
 function observeReveals(root = document) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
     root.querySelectorAll(".reveal").forEach((item) => item.classList.add("is-visible"));
@@ -257,16 +275,15 @@ function observeReveals(root = document) {
 renderProjects();
 renderServices();
 renderSkills();
-renderEngagement();
 renderFaqs();
-renderTestimonials();
+configureWhatsApp();
 configureContact();
 configureTurnstile();
 configureAnalytics();
+updateLocalTime();
+window.setInterval(updateLocalTime, 60_000);
 observeReveals();
 
-const aiFilter = document.querySelector('[data-filter="ai"]');
-if (!projects.some((project) => project.category === "ai")) aiFilter.hidden = true;
 document.querySelectorAll(".filter-button").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".filter-button").forEach((item) => {
@@ -294,11 +311,12 @@ themeButton.addEventListener("click", () => {
 
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
-function closeMenu() {
+function closeMenu(returnFocus = false) {
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Open navigation");
   primaryNav.classList.remove("is-open");
   document.body.classList.remove("menu-open");
+  if (returnFocus) menuToggle.focus();
 }
 menuToggle.addEventListener("click", () => {
   const open = menuToggle.getAttribute("aria-expanded") !== "true";
@@ -306,76 +324,145 @@ menuToggle.addEventListener("click", () => {
   menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   primaryNav.classList.toggle("is-open", open);
   document.body.classList.toggle("menu-open", open);
+  if (open) window.setTimeout(() => {
+    if (primaryNav.classList.contains("is-open")) primaryNav.querySelector("a")?.focus();
+  }, 0);
 });
-primaryNav.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener("click", closeMenu));
+primaryNav.querySelectorAll("a[href^='#']").forEach((link) => link.addEventListener("click", () => closeMenu()));
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu();
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") closeMenu(true);
+  if (event.key !== "Tab" || menuToggle.getAttribute("aria-expanded") !== "true") return;
+  const focusable = [...primaryNav.querySelectorAll("a[href]:not([hidden])")];
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 });
 
 if ("IntersectionObserver" in window) {
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        document.querySelectorAll('.primary-nav a[href^="#"]').forEach((link) => {
-          if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
-      }
+      if (!entry.isIntersecting) return;
+      const links = [...document.querySelectorAll('.primary-nav a[href^="#"]')];
+      if (!links.some((link) => link.hash === `#${entry.target.id}`)) return;
+      links.forEach((link) => {
+        if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
     });
   }, { rootMargin: "-30% 0px -60% 0px" });
   document.querySelectorAll("main section[id]").forEach((section) => sectionObserver.observe(section));
 }
 
-document.querySelector("#current-year").textContent = new Date().getFullYear();
+const header = document.querySelector(".site-header");
+const heroVisual = document.querySelector(".hero-art");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let previousScroll = window.scrollY;
+window.addEventListener("scroll", () => {
+  const currentScroll = window.scrollY;
+  header.classList.toggle("is-hidden", currentScroll > previousScroll && currentScroll > 180);
+  if (currentScroll < 80 || currentScroll < previousScroll) header.classList.remove("is-hidden");
+  previousScroll = currentScroll;
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  document.querySelector("#scroll-progress").style.transform = `scaleX(${scrollable > 0 ? currentScroll / scrollable : 0})`;
+  if (!reducedMotion && heroVisual && currentScroll < window.innerHeight) {
+    heroVisual.style.setProperty("--parallax-offset", `${Math.max(-14, -currentScroll * 0.035)}px`);
+  }
+}, { passive: true });
 
-const emailLink = document.querySelector("#email-link");
+if (!reducedMotion && heroVisual && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  heroVisual.addEventListener("pointermove", (event) => {
+    const bounds = heroVisual.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    heroVisual.style.setProperty("--tilt-x", `${-y * 2}deg`);
+    heroVisual.style.setProperty("--tilt-y", `${x * 2}deg`);
+  });
+  heroVisual.addEventListener("pointerleave", () => {
+    heroVisual.style.removeProperty("--tilt-x");
+    heroVisual.style.removeProperty("--tilt-y");
+  });
+}
+
+document.querySelector("#current-year").textContent = new Date().getFullYear();
 document.querySelector(".copy-email").addEventListener("click", async () => {
-  if (!emailLink.href) return;
+  if (!validEmail) return;
   const feedback = document.querySelector(".copy-feedback");
   try {
-    await navigator.clipboard.writeText(emailLink.textContent.trim());
-    feedback.textContent = "Email copied.";
+    await navigator.clipboard.writeText(email);
+    feedback.textContent = "Copied";
   } catch {
-    feedback.textContent = "Copy unavailable. Select the email to copy it.";
+    feedback.textContent = "Copy unavailable. Select the email address to copy it.";
   }
   window.setTimeout(() => { feedback.textContent = ""; }, 3000);
 });
 
-const contactForm = document.querySelector(".contact-form");
-contactForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const feedback = contactForm.querySelector(".form-feedback");
-  if (!contactForm.reportValidity()) return;
+function openMailFallback() {
+  if (!validEmail) return false;
+  const values = new FormData(form);
+  const subject = `Portfolio enquiry: ${values.get("project-type")}`;
+  const body = [
+    `Name: ${values.get("name")}`,
+    `Email: ${values.get("email")}`,
+    `Project type: ${values.get("project-type")}`,
+    "",
+    "Message:",
+    values.get("message")
+  ].join("\n");
+  window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return true;
+}
 
-  const formData = new FormData(contactForm);
-  const submitButton = contactForm.querySelector('[type="submit"]');
-  submitButton.disabled = true;
-  submitButton.textContent = "Sending…";
-  contactForm.setAttribute("aria-busy", "true");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const feedback = form.querySelector(".form-feedback");
+  if (!form.reportValidity()) return;
+  if (!config.turnstileSiteKey?.trim()) {
+    feedback.className = "form-feedback is-error";
+    feedback.textContent = openMailFallback()
+      ? "The secure form is not configured. Your email app should open with your message."
+      : "The secure form is not configured. Please contact me through WhatsApp.";
+    return;
+  }
+  if (!turnstileReady) {
+    feedback.className = "form-feedback is-error";
+    feedback.textContent = "Please complete the spam-protection check before sending.";
+    return;
+  }
+
+  const submit = form.querySelector('[type="submit"]');
+  submit.disabled = true;
+  submit.textContent = "Sending message...";
+  form.setAttribute("aria-busy", "true");
   feedback.className = "form-feedback";
-  feedback.textContent = "Sending your message…";
+  feedback.textContent = "Sending your message...";
   try {
     const response = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(Object.fromEntries(formData))
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || `Message could not be sent (${response.status}).`);
-    contactForm.reset();
-    turnstileReady = false;
+    form.reset();
     window.turnstile?.reset();
     feedback.classList.add("is-success");
     feedback.textContent = "Thanks for reaching out. Your message has been sent.";
   } catch (error) {
     console.error("Contact form submission failed:", error);
     feedback.classList.add("is-error");
-    feedback.textContent = `${error.message} ${emailLink.href ? "You can also email me directly." : ""}`;
-    turnstileReady = false;
-    if (window.turnstile) window.turnstile.reset();
+    feedback.textContent = `${error.message} ${validEmail ? "Use the email link below to send your message instead." : ""}`;
+    window.turnstile?.reset();
   } finally {
-    contactForm.removeAttribute("aria-busy");
-    submitButton.innerHTML = 'Send message <span aria-hidden="true">↗</span>';
-    submitButton.disabled = !turnstileReady || !config.turnstileSiteKey;
+    turnstileReady = false;
+    form.removeAttribute("aria-busy");
+    submit.innerHTML = 'Send message <span aria-hidden="true">↗</span>';
+    submit.disabled = false;
   }
 });
