@@ -5,7 +5,9 @@ import { onRequestPost } from "./contact.js";
 const validForm = {
   name: "Test Sender",
   email: "sender@example.com",
-  "project-type": "Website or landing page",
+  "project-type": "Website development and CMS",
+  budget: "$500 to $1,500",
+  timeline: "Within 1 month",
   message: "I would like to discuss a website project.",
   "cf-turnstile-response": "test-token",
   "bot-field": ""
@@ -35,10 +37,30 @@ test("rejects honeypot submissions", async () => {
   assert.equal(response.status, 400);
 });
 
-test("reports missing mail configuration instead of success", async () => {
-  const response = await onRequestPost({ request: makeRequest(validForm), env: {} });
-  assert.equal(response.status, 503);
-  assert.equal((await response.json()).ok, undefined);
+test("accepts each service type before reporting missing mail configuration", async () => {
+  for (const projectType of [
+    "Website development and CMS",
+    "AI solutions and integration",
+    "Workflow automation",
+    "Something else"
+  ]) {
+    const response = await onRequestPost({
+      request: makeRequest({ ...validForm, "project-type": projectType }),
+      env: {}
+    });
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).ok, undefined);
+  }
+});
+
+test("rejects budget or timeline values outside the form options", async () => {
+  for (const form of [
+    { ...validForm, budget: "A million dollars" },
+    { ...validForm, timeline: "Tomorrow" }
+  ]) {
+    const response = await onRequestPost({ request: makeRequest(form), env: {} });
+    assert.equal(response.status, 400);
+  }
 });
 
 test("delivers only after challenge verification succeeds", async (context) => {
@@ -66,7 +88,10 @@ test("delivers only after challenge verification succeeds", async (context) => {
   assert.deepEqual(await response.json(), { ok: true });
   assert.equal(requests.length, 2);
   assert.match(requests[1].options.headers.Authorization, /^Bearer /);
-  assert.equal(JSON.parse(requests[1].options.body).to[0], "owner@example.com");
+  const deliveredEmail = JSON.parse(requests[1].options.body);
+  assert.equal(deliveredEmail.to[0], "owner@example.com");
+  assert.match(deliveredEmail.text, /Budget: \$500 to \$1,500/);
+  assert.match(deliveredEmail.text, /Timeline: Within 1 month/);
 });
 
 test("does not send email when Turnstile rejects the visitor", async (context) => {

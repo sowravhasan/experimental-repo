@@ -7,10 +7,10 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-function projectPicture(project) {
+export function projectPicture(project, sizes = "(max-width: 760px) 100vw, 75vw") {
   return `<picture>
-    <source type="image/avif" srcset="${escapeHtml(project.imageBase)}-600.avif 600w, ${escapeHtml(project.imageBase)}-1200.avif 1200w" sizes="(max-width: 760px) 100vw, 75vw">
-    <source type="image/webp" srcset="${escapeHtml(project.imageBase)}-600.webp 600w, ${escapeHtml(project.imageBase)}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 75vw">
+    <source type="image/avif" srcset="${escapeHtml(project.imageBase)}-600.avif 600w, ${escapeHtml(project.imageBase)}-1200.avif 1200w" sizes="${escapeHtml(sizes)}">
+    <source type="image/webp" srcset="${escapeHtml(project.imageBase)}-600.webp 600w, ${escapeHtml(project.imageBase)}-1200.webp 1200w" sizes="${escapeHtml(sizes)}">
     <img src="${escapeHtml(project.image)}" width="1200" height="750" loading="lazy" decoding="async" alt="${escapeHtml(project.alt)}">
   </picture>`;
 }

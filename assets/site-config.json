@@ -18,9 +18,9 @@
   },
   "features": {
     "portrait": {
-      "enabled": false,
-      "src": "",
-      "alt": ""
+      "enabled": true,
+      "src": "/assets/images/headshot.png",
+      "alt": "Sowrav Hasan wearing a dark suit and tie."
     },
     "currentFocus": {
       "enabled": true,

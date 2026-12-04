@@ -1,12 +1,23 @@
 const MAX_BODY_BYTES = 12_000;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const allowedProjectTypes = new Set([
-  "Website or landing page",
-  "WordPress or CMS",
-  "AI feature or chatbot",
+  "Website development and CMS",
+  "AI solutions and integration",
   "Workflow automation",
-  "Analytics or SEO",
   "Something else"
+]);
+const allowedBudgets = new Set([
+  "Under $500",
+  "$500 to $1,500",
+  "$1,500 to $3,000",
+  "Over $3,000",
+  "Not sure yet"
+]);
+const allowedTimelines = new Set([
+  "As soon as possible",
+  "Within 1 month",
+  "In 1 to 3 months",
+  "Flexible"
 ]);
 
 function jsonResponse(status, body) {
@@ -50,8 +61,10 @@ export async function onRequestPost({ request, env }) {
   }
   if (!validField(form.name, 100) || !validField(form.email, 200) || !emailPattern.test(form.email.trim())
       || !validField(form["project-type"], 80) || !allowedProjectTypes.has(form["project-type"])
+      || !validField(form.budget, 40) || !allowedBudgets.has(form.budget)
+      || !validField(form.timeline, 40) || !allowedTimelines.has(form.timeline)
       || !validField(form.message, 4000)) {
-    return jsonResponse(400, { error: "Please check your name, email, project type, and message." });
+    return jsonResponse(400, { error: "Please check your name, email, project type, budget, timeline, and message." });
   }
   if (!validField(form["cf-turnstile-response"], 2048)) {
     return jsonResponse(400, { error: "Please complete the spam-protection check and try again." });
@@ -85,6 +98,8 @@ export async function onRequestPost({ request, env }) {
     `Name: ${form.name.trim()}`,
     `Email: ${form.email.trim()}`,
     `Project type: ${form["project-type"]}`,
+    `Budget: ${form.budget}`,
+    `Timeline: ${form.timeline}`,
     "",
     "Message:",
     form.message.trim()

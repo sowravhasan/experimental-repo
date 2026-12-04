@@ -1,4 +1,6 @@
 import { projects, services, skillGroups, faqs } from "./content.js";
+import { skillIcons } from "./skill-icons.js";
+import { projectPicture } from "./project-page-content.js";
 
 let config;
 let email = "";
@@ -45,17 +47,6 @@ function configureWhatsApp() {
       link.hidden = true;
     }
   });
-  document.querySelectorAll("[data-whatsapp-service]").forEach((link) => {
-    const message = `Hi Sowrav, I would like to discuss ${link.dataset.whatsappService}.`;
-    const serviceHref = whatsappHref(message);
-    if (serviceHref) {
-      link.href = serviceHref;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    } else {
-      link.hidden = true;
-    }
-  });
 }
 
 function configureSocialLinks(root, includeEmail = false) {
@@ -90,11 +81,7 @@ function renderProjects(filter = "all") {
   projectGrid.innerHTML = visible.map((project) => `
     <article class="project-card reveal">
       <a class="project-image-link" href="/projects/#${project.slug}" aria-label="View project details: ${project.title}">
-        <picture>
-          <source type="image/avif" srcset="${project.imageBase}-600.avif 600w, ${project.imageBase}-1200.avif 1200w" sizes="(max-width: 600px) 100vw, 50vw">
-          <source type="image/webp" srcset="${project.imageBase}-600.webp 600w, ${project.imageBase}-1200.webp 1200w" sizes="(max-width: 600px) 100vw, 50vw">
-          <img src="${project.image}" width="1200" height="750" loading="lazy" decoding="async" alt="${project.alt}">
-        </picture>
+        ${projectPicture(project, "(max-width: 600px) 100vw, 50vw")}
         <span class="project-open" aria-hidden="true">↗</span>
       </a>
       <div class="project-card-body">
@@ -125,9 +112,16 @@ function renderServices() {
       <h3>${service.title}</h3>
       <p class="service-problem">${service.problem}</p>
       <p class="service-deliverable">${service.deliverable}</p>
-      <a class="text-link" href="#contact" data-whatsapp-service="${service.title}">Discuss this <span aria-hidden="true">↗</span></a>
+      <ul class="service-includes">${service.includes.map((item) => `<li>${item}</li>`).join("")}</ul>
+      <p class="service-timeline"><span>Typical timeline</span>${service.timeline}</p>
+      <a class="text-link" href="#contact" data-project-type="${service.type}">Discuss this <span aria-hidden="true">↗</span></a>
     </article>
   `).join("");
+  serviceGrid.querySelectorAll("[data-project-type]").forEach((link) => {
+    link.addEventListener("click", () => {
+      form.elements.namedItem("project-type").value = link.dataset.projectType;
+    });
+  });
   configureWhatsApp();
   observeReveals(serviceGrid);
 }
@@ -135,7 +129,7 @@ function renderServices() {
 function renderSkills() {
   skillsList.innerHTML = skillGroups.map((group) => `
     <div class="skill-group reveal">
-      <h3>${group.title}</h3>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true">${skillIcons[group.icon]}</svg>${group.title}</h3>
       <ul class="tag-list">${group.items.map((skill) => `<li>${skill}</li>`).join("")}</ul>
     </div>
   `).join("");
@@ -149,6 +143,14 @@ function renderFaqs() {
 
 function configureContact() {
   document.querySelector("#availability-content").textContent = config.availability?.status || "Available for new projects";
+  const portrait = config.features?.portrait;
+  const portraitFigure = document.querySelector("#about-portrait");
+  if (portrait?.enabled && portrait.src?.trim()) {
+    const image = portraitFigure.querySelector("img");
+    image.src = portrait.src.trim();
+    image.alt = portrait.alt?.trim() || "Portrait of Sowrav Hasan";
+    portraitFigure.hidden = false;
+  }
   const emailBlock = document.querySelector("#email-block");
   const fallback = document.querySelector("#form-email-fallback");
   emailBlock.hidden = !validEmail;
@@ -184,6 +186,9 @@ function updateLocalTime() {
     hourCycle: "h23"
   }).format(new Date());
   const responseTime = config.availability?.responseTime;
+  document.querySelector("#footer-response-time").textContent = responseTime
+    ? `I usually reply within ${responseTime}.`
+    : "I’ll reply as soon as I can.";
   document.querySelector("#local-time").textContent = [
     `Based in Bangladesh, local time ${time} (UTC+6)`,
     responseTime && `Usually replies within ${responseTime}`
@@ -411,6 +416,8 @@ function openMailFallback() {
     `Name: ${values.get("name")}`,
     `Email: ${values.get("email")}`,
     `Project type: ${values.get("project-type")}`,
+    `Budget: ${values.get("budget")}`,
+    `Timeline: ${values.get("timeline")}`,
     "",
     "Message:",
     values.get("message")

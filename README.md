@@ -10,7 +10,13 @@ A static portfolio for Cloudflare Pages. The build pre-renders project cards, th
 - **Brand mark and favicon:** `assets/images/logo-mark.svg` and `assets/images/favicon.svg`. The root `favicon.svg` mirrors the updated favicon mark.
 
 Keep optional links empty to hide them. Set `availability.responseTime` to the response window you can meet. Set `searchConsoleVerification` to the value Google provides, or leave it empty to omit the verification tag. Keep the analytics domain empty to leave analytics and its consent prompt disabled.
-Replace the `features.currentFocus.text` confirmation marker when you know what you want to say. The portrait stays disabled until you provide a photo.
+Replace the `features.currentFocus.text` confirmation marker when you know what you want to say. The About portrait is enabled from `assets/images/headshot.png`; set `features.portrait.enabled` to `false` to hide it.
+
+### Site configuration
+
+Set `baseUrl` to the public HTTPS origin before building. It currently uses `https://sowravhasan.pages.dev`; when moving to a custom domain, change this value to the custom origin and rebuild. The build uses it for canonical and social URLs, JSON-LD, `robots.txt`, and `sitemap.xml`. Keep it as an origin only, without a trailing slash or path.
+
+The same JSON config contains the public name, headline, description, location, timezone, availability status and response time; contact and social links; portrait, current-focus and notes visibility; Turnstile site key; Search Console verification value; optional Plausible domain; OG image path; and accent color. Empty optional link values hide their links. Do not put secret keys in this file.
 
 Project image originals live in `assets/images/projects/`. The build uses AVIF and WebP files at 600px and 1200px widths when available, with each original PNG as a fallback. Re-run the asset generator after replacing an original.
 
@@ -56,6 +62,8 @@ The contact API requires the Cloudflare Pages runtime. A local static server can
 
 The form submits to `/api/contact`, handled by `functions/api/contact.js`. With a valid Turnstile site key and the required Cloudflare secrets, the Function validates the challenge and sends the enquiry through Resend. If Turnstile is not configured, submitting the form opens a prefilled email as a fallback. The page also shows direct email and WhatsApp links.
 
+The form collects the project type, budget range, and desired start timeframe. Keep the form options in `index.html` aligned with the allowlists in `functions/api/contact.js`; the submitted budget and timeframe are included in the email notification.
+
 1. Create a Cloudflare Turnstile widget for the deployed hostname and set its public key in `assets/site-config.json`.
 2. Verify a sender domain in Resend.
 3. Add these values to Cloudflare Pages settings as secrets:
@@ -78,7 +86,7 @@ The `_headers` file sets security policy and cache headers. The CSP allows only 
 
 - [ ] Confirm every `[CONFIRM]` item listed below and replace it in project/FAQ/config copy.
 - [ ] Set the exact Search Console verification value in `assets/site-config.json`.
-- [ ] Deploy and submit `https://sowravhasan.pages.dev/sitemap.xml` in Google Search Console.
+- [ ] Deploy and submit `<baseUrl>/sitemap.xml` in Google Search Console, using the exact origin configured in `assets/site-config.json`.
 - [ ] Check the Home, Projects, and CV OG cards in LinkedIn, WhatsApp, and Facebook preview tools.
 - [ ] Test the contact form and its direct-email fallback.
 - [ ] Test general and project-specific WhatsApp links on a phone.

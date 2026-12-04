@@ -128,59 +128,49 @@ export const projects = [
 export const services = [
   {
     number: "01",
-    title: "Websites and landing pages",
-    type: "Website or landing page",
-    problem: "Help visitors understand what you offer and what to do next.",
-    deliverable: "A responsive website with clear page structure and a practical handover."
+    title: "Web Development & CMS",
+    type: "Website development and CMS",
+    timeline: "Typically 2 to 6 weeks",
+    problem: "Your website should explain your offer clearly and make the next step easy.",
+    deliverable: "I build responsive websites that are straightforward to use and maintain.",
+    includes: ["Business and landing pages", "WordPress, Elementor, and custom frontend", "API integrations, optimization, and maintenance"]
   },
   {
     number: "02",
-    title: "WordPress and CMS",
-    type: "WordPress or CMS",
-    problem: "Make your site easier to update and maintain.",
-    deliverable: "A useful CMS setup, reusable sections, and guidance for editors."
+    title: "AI Solutions & Integration",
+    type: "AI solutions and integration",
+    timeline: "Typically 2 to 4 weeks",
+    problem: "You want to add useful AI without making the experience harder to understand.",
+    deliverable: "I integrate focused AI features around a real user or business need.",
+    includes: ["Chatbots and custom assistants", "OpenAI, Claude, and Gemini API integrations", "AI-powered forms and website features"]
   },
   {
     number: "03",
-    title: "AI chatbots and features",
-    type: "AI feature or chatbot",
-    problem: "Turn a useful AI idea into a focused feature.",
-    deliverable: "A scoped integration with a tested user experience and clear handover."
-  },
-  {
-    number: "04",
-    title: "Workflow automation",
+    title: "Workflow Automation",
     type: "Workflow automation",
-    problem: "Reduce repeated handoffs and make everyday processes easier to follow.",
-    deliverable: "A mapped workflow connected across your tools, with testing and notes."
-  },
-  {
-    number: "05",
-    title: "Analytics and SEO",
-    type: "Analytics or SEO",
-    problem: "Set up a clearer way to understand site activity and search visibility.",
-    deliverable: "Practical analytics and SEO setup, with a measurement handover."
+    timeline: "Typically 1 to 3 weeks",
+    problem: "Repetitive handoffs can take time and make it easy to miss important steps.",
+    deliverable: "I connect your tools into a documented workflow that is easier to follow.",
+    includes: ["n8n, Make, and Zapier workflows", "CRM, email, and lead-management connections", "API, Google Sheets, and notification automations"]
   }
 ];
 
 export const skillGroups = [
-  { title: "Frontend", items: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "HTML & CSS"] },
-  { title: "Backend", items: ["Node.js", "Express", "Python", "FastAPI", "REST APIs"] },
-  { title: "CMS & Commerce", items: ["WordPress", "Elementor", "Shopify", "Webflow", "Sanity"] },
-  { title: "Database", items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "Firebase"] },
-  { title: "AI & Integration", items: ["OpenAI API", "Gemini API", "Claude API", "LangChain", "AI Agents", "RAG Systems"] },
-  { title: "Automation", items: ["n8n", "Make", "Zapier", "MCP", "Webhooks"] },
-  { title: "Cloud & Deployment", items: ["AWS", "Vercel", "Cloudflare", "Docker"] },
-  { title: "Developer Workflow", items: ["Git", "GitHub", "GitHub Actions", "Linux"] },
-  { title: "Security & Payments", items: ["OAuth", "JWT", "Stripe", "PayPal"] },
-  { title: "Testing & Performance", items: ["Postman", "Playwright", "Core Web Vitals"] },
-  { title: "Analytics & SEO", items: ["GA4", "GTM", "Search Console", "Technical SEO"] }
+  { title: "Languages", icon: "code", items: ["Python", "TypeScript", "JavaScript", "C#", "Java", "Go", "Node.js"] },
+  { title: "Frameworks", icon: "frameworks", items: ["Angular", "React (library)", "Vue.js", ".NET", "Express", "FastAPI", "NestJS", "Fastify", "Ionic"] },
+  { title: "Databases", icon: "database", items: ["PostgreSQL", "MySQL", "MongoDB", "MSSQL", "MariaDB"] },
+  { title: "Tools & Tech", icon: "tools", items: ["Git", "Docker", "REST APIs", "Microservices", "LLMs", "RPA"] },
+  { title: "Specialties", icon: "specialties", items: ["Clean Architecture", "Performance Optimization", "Code Quality", "Automation", "UI/UX Design", "Brand Identity", "Digital Marketing", "Content Creation"] },
+  { title: "Cloud & DevOps", icon: "cloud", items: ["Azure", "CI/CD", "GitHub Actions", "Google Cloud", "Firebase", "Coolify"] }
 ];
 
 export const faqs = [
-  { question: "How do you approach pricing?", answer: "I scope each project around its goals, content, features, and integrations. After an initial discussion, I share a clear proposal so you can review the scope before work begins." },
-  { question: "How long does a project take?", answer: "Timing depends on the agreed scope and the content or integrations involved. Once the requirements are clear, I provide an estimated schedule and keep you updated as milestones are completed." },
-  { question: "How do we communicate?", answer: "We can coordinate by email or WhatsApp, with updates at agreed milestones. I keep decisions and feedback clear so the next step stays visible." },
-  { question: "How many revisions are included?", answer: "Review rounds and revision scope are agreed before work starts. Grouping feedback at each review helps keep updates aligned with the project brief." },
-  { question: "Can you help after launch?", answer: "Yes. I can provide a practical handover and discuss maintenance or follow-up improvements based on the site and support you need." }
+  { question: "What services do you provide?", answer: "I build websites and CMS solutions, integrate practical AI features, and automate business workflows. I can also help with analytics, SEO setup, and API integrations." },
+  { question: "Can you build custom websites outside WordPress?", answer: "Yes. I build responsive frontend experiences with HTML, CSS, and JavaScript when a CMS is not the right fit." },
+  { question: "Can you integrate AI into an existing website?", answer: "Yes. We can define a focused use case, choose an appropriate model or API, and plan how the feature fits your existing site." },
+  { question: "Can you automate existing business workflows?", answer: "Yes. I can map the current process and connect suitable tools with n8n, Make, or Zapier." },
+  { question: "Which AI platforms and APIs do you work with?", answer: "I work with OpenAI, Claude, and Gemini APIs, choosing an option based on the use case, requirements, and available services." },
+  { question: "Do you work with international clients?", answer: "Yes. I’m based in Bangladesh and work remotely. We can agree on communication channels and meeting times that work across time zones." },
+  { question: "How do you estimate project costs and timelines?", answer: "I first clarify the goals, features, integrations, and constraints. Then I share a scoped estimate and expected timeline before work begins." },
+  { question: "Do you provide ongoing support and maintenance?", answer: "I can provide handover support and discuss ongoing maintenance or follow-up improvements as a separate agreed scope." }
 ];
