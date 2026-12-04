@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { projects } from "./content.js";
-import { renderProjectNavigation, renderProjectSections } from "./project-page-content.js";
+import { projectPicture, renderProjectNavigation, renderProjectSections } from "./project-page-content.js";
 
 test("renders a navigation link and detail section for every project", () => {
   const navigation = renderProjectNavigation(projects);
@@ -13,7 +13,17 @@ test("renders a navigation link and detail section for every project", () => {
     assert.match(navigation, new RegExp(`href="#${project.slug}"`));
     assert.match(sections, new RegExp(`id="${project.slug}"`));
     assert.ok(sections.includes(project.title));
+    assert.ok(sections.includes(`data-theme-dark-src="${project.darkImage}"`));
   }
+});
+
+test("project pictures include a dark source while retaining the light image sources", () => {
+  const picture = projectPicture(projects[0]);
+
+  assert.ok(picture.includes(`data-theme-source="dark" type="image/png"`));
+  assert.ok(picture.includes(`srcset="${projects[0].darkImage}"`));
+  assert.ok(picture.includes(`data-theme-source="light" type="image/avif"`));
+  assert.ok(picture.includes(`data-theme-source="light" type="image/webp"`));
 });
 
 test("escapes project content before rendering it into HTML", () => {

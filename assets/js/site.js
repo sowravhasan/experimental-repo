@@ -1,6 +1,7 @@
 import { projects, services, skillGroups, faqs } from "./content.js";
 import { skillIcons } from "./skill-icons.js";
 import { projectPicture } from "./project-page-content.js";
+import { setThemeImageMode } from "./theme-images.js";
 
 let config;
 let email = "";
@@ -147,8 +148,19 @@ function configureContact() {
   const portraitFigure = document.querySelector("#about-portrait");
   if (portrait?.enabled && portrait.src?.trim()) {
     const image = portraitFigure.querySelector("img");
+    const picture = image.parentElement;
+    const lightSource = picture.querySelector('source[data-theme-source="light"]');
+    const darkSource = picture.querySelector('source[data-theme-source="dark"]');
+    lightSource.srcset = portrait.src.trim();
+    image.dataset.themeLightSrc = portrait.src.trim();
     image.src = portrait.src.trim();
     image.alt = portrait.alt?.trim() || "Portrait of Sowrav Hasan";
+    if (portrait.darkSrc?.trim()) {
+      darkSource.srcset = portrait.darkSrc.trim();
+      image.dataset.themeDarkSrc = portrait.darkSrc.trim();
+    } else {
+      darkSource.remove();
+    }
     portraitFigure.hidden = false;
   }
   const emailBlock = document.querySelector("#email-block");
@@ -271,6 +283,7 @@ function observeReveals(root = document) {
 }
 
 renderProjects();
+setThemeImageMode(document.documentElement.dataset.theme === "dark", { immediate: true });
 const configResponse = await fetch("/assets/site-config.json");
 if (!configResponse.ok) throw new Error(`Could not load site configuration: ${configResponse.status}`);
 config = await configResponse.json();
@@ -283,6 +296,7 @@ renderSkills();
 renderFaqs();
 configureWhatsApp();
 configureContact();
+setThemeImageMode(document.documentElement.dataset.theme === "dark", { immediate: true });
 configureTurnstile();
 configureAnalytics();
 updateLocalTime();
@@ -310,6 +324,7 @@ updateThemeButton();
 themeButton.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = next;
+  setThemeImageMode(next === "dark");
   try { localStorage.setItem("portfolio-theme", next); } catch { /* The selected theme remains active until navigation. */ }
   updateThemeButton();
 });

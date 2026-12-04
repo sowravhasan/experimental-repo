@@ -141,7 +141,8 @@ h3 { font-weight: 500; line-height: 1.18; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; }
 .project-card { min-width: 0; }
 .project-image-link { position: relative; display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 12px 30px rgb(11 11 12 / .1); }
-.project-image-link img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; transition: transform .6s var(--ease); }
+.project-image-link img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; transition: opacity .18s ease, transform .6s var(--ease); }
+.theme-image-fading { opacity: 0; }
 .project-image-link:hover img { transform: scale(1.025); }
 .project-open { position: absolute; right: 16px; bottom: 16px; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 18px; transition: background .2s ease, color .2s ease; }
 .project-image-link:hover .project-open { background: var(--accent-deep); color: #fff; }
@@ -196,7 +197,8 @@ h3 { font-weight: 500; line-height: 1.18; }
 .about-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
 .about-image { width: 100%; max-width: 440px; margin: 0; }
 .about-image-frame { padding: 14px; border: 1px solid var(--line); background: var(--accent-wash); }
-.about-image img { width: 100%; aspect-ratio: 1558 / 1734; object-fit: cover; object-position: center top; background: var(--surface); }
+.about-image picture { display: block; }
+.about-image img { width: 100%; aspect-ratio: 1558 / 1734; object-fit: cover; object-position: center top; background: var(--surface); transition: opacity .18s ease; }
 .about-image figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 12px 4px 0; color: var(--muted); font-size: 11px; }
 .about-copy { min-width: 0; }
 .about-copy h2 { margin-bottom: 24px; font-size: clamp(2.3rem, 4.5vw, 3.8rem); }
@@ -575,5 +577,5 @@ body { transition: background-color .24s ease, color .24s ease; animation: page-
   body { animation: none; }
   .flow-illustration *, .flow-browser, .flow-ai, .flow-automation { animation: none !important; }
   .flow-illustration .flow-line, .flow-illustration .flow-task-check { stroke-dashoffset: 0; }
-  .project-image-link img, .project-lightbox img { transition: none; }
+  .project-image-link img, .project-lightbox img, .about-image img { transition: none; }
 }

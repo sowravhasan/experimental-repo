@@ -1,11 +1,13 @@
 import { projects } from "./content.js";
 import { renderProjectNavigation, renderProjectSections } from "./project-page-content.js";
+import { setThemeImageMode } from "./theme-images.js";
 
 const projectIndex = document.querySelector(".project-index");
 const projectDetails = document.querySelector(".project-details");
 if (!projectIndex || !projectDetails) throw new Error("Project page containers are missing.");
 if (!projectIndex.querySelector("a")) projectIndex.innerHTML = renderProjectNavigation(projects);
 if (!projectDetails.querySelector("[data-project-section]")) projectDetails.innerHTML = renderProjectSections(projects);
+setThemeImageMode(document.documentElement.dataset.theme === "dark", { immediate: true });
 
 const configResponse = await fetch("/assets/site-config.json");
 if (!configResponse.ok) throw new Error(`Could not load site configuration: ${configResponse.status}`);
@@ -65,6 +67,7 @@ updateThemeButton();
 themeButton.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = next;
+  setThemeImageMode(next === "dark");
   try { localStorage.setItem("portfolio-theme", next); } catch { /* Theme remains selected for this visit. */ }
   updateThemeButton();
 });

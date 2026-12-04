@@ -20,6 +20,7 @@
     "portrait": {
       "enabled": true,
       "src": "/assets/images/headshot.png",
+      "darkSrc": "/assets/images/dark%20theme%20images/headshot-glow-dark-portrait.webp",
       "alt": "Sowrav Hasan wearing a dark suit and tie."
     },
     "currentFocus": {
