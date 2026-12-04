@@ -1,3 +1,12 @@
+import { projects } from "./content.js";
+import { renderProjectNavigation, renderProjectSections } from "./project-page-content.js";
+
+const projectIndex = document.querySelector(".project-index");
+const projectDetails = document.querySelector(".project-details");
+if (!projectIndex || !projectDetails) throw new Error("Project page containers are missing.");
+if (!projectIndex.querySelector("a")) projectIndex.innerHTML = renderProjectNavigation(projects);
+if (!projectDetails.querySelector("[data-project-section]")) projectDetails.innerHTML = renderProjectSections(projects);
+
 const configResponse = await fetch("/assets/site-config.json");
 if (!configResponse.ok) throw new Error(`Could not load site configuration: ${configResponse.status}`);
 const config = await configResponse.json();

@@ -1,12 +1,9 @@
 import { projects, services, skillGroups, faqs } from "./content.js";
 
-const configResponse = await fetch("/assets/site-config.json");
-if (!configResponse.ok) throw new Error(`Could not load site configuration: ${configResponse.status}`);
-const config = await configResponse.json();
-document.documentElement.classList.add("has-js");
-const email = config.links?.email || "";
-const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-const whatsappUrl = config.links?.whatsapp || "";
+let config;
+let email = "";
+let validEmail = false;
+let whatsappUrl = "";
 const defaultWhatsAppMessage = "Hi Sowrav, I found your portfolio and would like to discuss a project.";
 const projectGrid = document.querySelector("#project-grid");
 const serviceGrid = document.querySelector("#service-grid");
@@ -269,6 +266,13 @@ function observeReveals(root = document) {
 }
 
 renderProjects();
+const configResponse = await fetch("/assets/site-config.json");
+if (!configResponse.ok) throw new Error(`Could not load site configuration: ${configResponse.status}`);
+config = await configResponse.json();
+email = config.links?.email || "";
+validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+whatsappUrl = config.links?.whatsapp || "";
+document.documentElement.classList.add("has-js");
 renderServices();
 renderSkills();
 renderFaqs();

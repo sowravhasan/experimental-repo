@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test functions/api/contact.test.mjs",
+    "test": "node --test functions/api/contact.test.mjs assets/js/project-page-content.test.mjs",
     "generate:og": "python scripts/generate-assets.py",
     "generate:assets": "python scripts/generate-assets.py"
   }
