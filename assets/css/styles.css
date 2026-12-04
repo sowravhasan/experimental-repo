@@ -129,6 +129,7 @@ h3 { font-weight: 500; line-height: 1.18; }
 .hero-availability { display: flex; align-items: center; gap: 9px; margin: 24px 0 0; font-size: 13px; font-weight: 600; }
 .hero-art { position: relative; display: grid; min-width: 0; min-height: 360px; isolation: isolate; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--accent-wash) 88%, transparent), transparent 62%), var(--surface); }
 .hero-art::before { position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--line), transparent 42%) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--line), transparent 42%) 1px, transparent 1px); background-size: 32px 32px; content: ""; mask-image: radial-gradient(ellipse at center, #000 12%, transparent 78%); }
+.hero-art-label { position: absolute; right: 24px; bottom: 20px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--accent-deep); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 
 .section-work { border-top: 1px solid var(--line); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 44px; }
@@ -289,13 +290,13 @@ h3 { font-weight: 500; line-height: 1.18; }
 .back-to-top { color: #f5f8f6; transition: color .2s ease; }
 @media (max-width: 860px) {
   .footer-cta { grid-template-columns: 1fr; gap: 24px; }
-  .footer-main { grid-template-columns: 1fr; justify-items: center; gap: 28px; text-align: center; }
-  .footer-brand { justify-items: center; }
+  .footer-main { grid-template-columns: 1fr; justify-items: start; gap: 28px; text-align: left; }
+  .footer-brand { justify-items: start; }
   .footer-brand p { max-width: 370px; }
-  .footer-links, .footer-connect { grid-column: 1; justify-self: center; }
-  .footer-link-list { grid-template-columns: repeat(3, max-content); justify-content: center; gap: 10px 22px; }
-  .footer-social-links { justify-content: center; }
-  .footer-bottom { flex-wrap: wrap; justify-content: center; text-align: center; }
+  .footer-links, .footer-connect { grid-column: 1; justify-self: start; }
+  .footer-link-list { grid-template-columns: repeat(3, max-content); justify-content: start; gap: 10px 22px; }
+  .footer-social-links { justify-content: flex-start; }
+  .footer-bottom { flex-wrap: wrap; justify-content: flex-start; text-align: left; }
 }
 .consent-banner { position: fixed; z-index: 15; right: 20px; bottom: 20px; display: flex; width: min(580px, calc(100% - 40px)); align-items: center; justify-content: space-between; gap: 24px; padding: 20px; border: 1px solid var(--line); background: var(--surface-raised); box-shadow: 0 12px 40px #0002; }
 .consent-banner[hidden] { display: none; }
@@ -472,6 +473,7 @@ body { transition: background-color .24s ease, color .24s ease; animation: page-
 .flow-illustration .flow-ai circle:nth-child(2) { fill: var(--accent-wash); stroke: var(--line); }
 .flow-illustration .flow-ai path { fill: var(--accent); stroke: var(--accent); }
 .flow-illustration .flow-ai path { transform-box: fill-box; transform-origin: center; transition: transform .35s var(--ease); }
+.flow-illustration .flow-ai-spark { transform-box: fill-box; transform-origin: center; animation: flow-rotate 18s linear infinite; }
 .flow-illustration .flow-automation > rect:first-child { fill: var(--paper); stroke: var(--control-border); }
 .flow-illustration .flow-automation > path:first-of-type { stroke: var(--control-border); }
 .flow-illustration .flow-task { fill: var(--surface); stroke: var(--line); transition: fill .3s ease, stroke .3s ease; }
@@ -491,6 +493,7 @@ body { transition: background-color .24s ease, color .24s ease; animation: page-
 @keyframes flow-draw { to { stroke-dashoffset: 0; } }
 @keyframes flow-check { to { stroke-dashoffset: 0; } }
 @keyframes flow-breathe { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+@keyframes flow-rotate { to { transform: rotate(360deg); } }
 .project-image-link picture, .project-lightbox picture { display: block; }
 .project-image-link img { display: block; }
 .project-card { position: relative; }
