@@ -1,132 +1,95 @@
-# Sowrav Hasan portfolio
+<div align="center">
 
-A static portfolio for Cloudflare Pages. The build pre-renders project cards, the five full project details, page metadata, JSON-LD, and the sitemap. The site uses small vanilla JavaScript modules for filters, theme selection, contact behavior, scrollspy, and accessible interactions.
+# Hi, I'm Sowrav Hasan 👋
 
-## Edit the site
+### Web Developer · AI Solutions Specialist · Automation
 
-- **Identity, links, location, availability, SEO image paths, analytics, and verification:** `assets/site-config.json`
-- **Projects, services, skills, and FAQ copy:** `assets/js/content.js`
-- **Page layout:** `index.html`, `projects/index.html`, `cv/index.html`, and `privacy/index.html`
-- **Brand mark and favicon:** `assets/images/logo-mark.svg` and `assets/images/favicon.svg`. The root `favicon.svg` mirrors the updated favicon mark.
+I build responsive websites, practical AI features, and workflow automations that help businesses reach customers and get work done.
 
-Keep optional links empty to hide them. Set `availability.responseTime` to the response window you can meet. Set `searchConsoleVerification` to the value Google provides, or leave it empty to omit the verification tag. Keep the analytics domain empty to leave analytics and its consent prompt disabled.
-Replace the `features.currentFocus.text` confirmation marker when you know what you want to say. The About portrait is enabled from `assets/images/headshot.png`; set `features.portrait.enabled` to `false` to hide it.
+[![Portfolio](https://img.shields.io/badge/Portfolio-sowravhasan.pages.dev-1c1917?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://sowravhasan.pages.dev/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sowrav-hasan/)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Message%20me-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/8801322950072)
+[![Instagram](https://img.shields.io/badge/Instagram-@sowravhasan.dev-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/sowravhasan.dev/)
+[![Email](https://img.shields.io/badge/Email-Say%20hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sowravhasan101@gmail.com)
 
-### Site configuration
+🟢 **Available for new projects**
 
-Set `baseUrl` to the public HTTPS origin before building. It currently uses `https://sowravhasan.pages.dev`; when moving to a custom domain, change this value to the custom origin and rebuild. The build uses it for canonical and social URLs, JSON-LD, `robots.txt`, and `sitemap.xml`. Keep it as an origin only, without a trailing slash or path.
+</div>
 
-The same JSON config contains the public name, headline, description, location, timezone, availability status and response time; contact and social links; portrait, current-focus and notes visibility; Turnstile site key; Search Console verification value; optional Plausible domain; OG image path; and accent color. Empty optional link values hide their links. Do not put secret keys in this file.
+---
 
-Project image originals live in `assets/images/projects/`. The build uses AVIF and WebP files at 600px and 1200px widths when available, with each original PNG as a fallback. Re-run the asset generator after replacing an original.
+## 🚀 About me
 
-## Brand note
+I'm a web developer based in Bangladesh with **five years of development experience**, working remotely with clients worldwide. I build business websites, WordPress experiences, browser-based tools, and focused AI and automation features.
 
-- **Light palette:** paper `#FAFAF9`, ink `#0B0B0C`, muted text `#555752`, emerald `#16845B`.
-- **Dark palette:** paper `#0B0B0C`, raised surface `#1C1E1C`, text `#FAFAF9`, emerald `#47BC8A`.
-- **Typography:** Space Grotesk for headings and wordmark, Inter for body text. Body text is 16px, small labels are 11px to 14px, section headings scale from about 38px to 70px, and the hero headline scales to about 109px on wide screens.
-- **Spacing:** use the 8px base rhythm. Common steps are 8, 16, 24, 32, 48, 64, and 96px.
-- **Logo clear space:** leave at least one quarter of the mark width clear on every side. Keep the mark and wordmark at their original proportions.
-- **Do:** use the one-color emerald mark on light or dark neutral fields; keep it crisp and give it room.
-- **Do not:** add gradients, shadows, outlines, extra colors, or distort the mark. Do not place it on a busy image.
+I start by understanding who a site serves and what they need to accomplish. Then I shape the page structure, test across devices, and hand over practical notes so the result is easy to maintain.
 
-`assets/images/logo-wordmark.svg` uses Space Grotesk as its preferred font. The website wordmark uses the same local font in HTML.
+🎓 BSc in Computer Science and Engineering, Canadian University of Bangladesh (in progress)
+🎓 Diploma in Engineering, Dhaka Polytechnic Institute
 
-## Generate assets, build, and test
+## 🛠️ What I do
 
-The asset generator requires Python and Pillow with WebP and AVIF support. Run:
+| Service | What you get |
+| --- | --- |
+| **Website development and CMS** | Responsive business sites and WordPress builds |
+| **AI solutions and integration** | Practical AI features added to your site or workflow |
+| **Workflow automation** | Automations with n8n, Make, and Zapier that save repeat work |
 
-```powershell
-npm run generate:assets
-npm test
-npm run build
-```
+## 💼 Selected work
 
-The generator creates:
+Corporate websites and browser-based tools, each designed around a clear visitor task.
 
-- SVG brand mark and source favicon are kept in the repository.
-- `favicon.ico`, `apple-touch-icon.png`, 192px and 512px PWA icons.
-- 1200x630 OG images for the site, Projects, and CV pages.
-- 1500x500 LinkedIn and 1080x1080 Instagram templates.
-- 600px and 1200px AVIF and WebP versions of each project image.
+### Websites
 
-The build writes the Cloudflare Pages output to `dist/`. To preview static pages locally:
+| Project | Link |
+| --- | --- |
+| American Green Solutions | [amgsol.com](https://amgsol.com/) |
+| Libsys Inc | [libsysinc.com](https://libsysinc.com/) |
 
-```powershell
-python -m http.server 8000 --directory dist
-```
+### Tools
 
-The contact API requires the Cloudflare Pages runtime. A local static server cannot exercise the Function.
+| Project | Link |
+| --- | --- |
+| BD Bill Calculator | [bdbillcalculator.netlify.app](https://bdbillcalculator.netlify.app/) |
+| BD CGPA Calculator | [bdcgpacalculator.netlify.app](https://bdcgpacalculator.netlify.app/) |
+| Health Calculator Pro | [healthcalcpro.netlify.app](https://healthcalcpro.netlify.app/) |
 
-## Contact form and Cloudflare Pages
+👉 See all project details on my [portfolio](https://sowravhasan.pages.dev/projects/).
 
-The form submits to `/api/contact`, handled by `functions/api/contact.js`. With a valid Turnstile site key and the required Cloudflare secrets, the Function validates the challenge and sends the enquiry through Resend. If Turnstile is not configured, submitting the form opens a prefilled email as a fallback. The page also shows direct email and WhatsApp links.
+## 🧰 Technologies
 
-The form collects the project type, budget range, and desired start timeframe. Keep the form options in `index.html` aligned with the allowlists in `functions/api/contact.js`; the submitted budget and timeframe are included in the email notification.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![WordPress](https://img.shields.io/badge/WordPress-21759B?style=flat-square&logo=wordpress&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+![Zapier](https://img.shields.io/badge/Zapier-FF4A00?style=flat-square&logo=zapier&logoColor=white)
+![Make](https://img.shields.io/badge/Make-6D00CC?style=flat-square&logo=make&logoColor=white)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)
+![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)
 
-1. Create a Cloudflare Turnstile widget for the deployed hostname and set its public key in `assets/site-config.json`.
-2. Verify a sender domain in Resend.
-3. Add these values to Cloudflare Pages settings as secrets:
-   - `RESEND_API_KEY`
-   - `CONTACT_TO_EMAIL`
-   - `CONTACT_FROM_EMAIL` using the verified sender domain
-   - `TURNSTILE_SECRET_KEY`
-4. Deploy and test a successful message, a failed/expired challenge, and the email fallback.
-5. To test locally, copy `functions/.dev.vars.example` to `.dev.vars`, use test credentials, and run `npx wrangler pages dev dist`. Never commit `.dev.vars` or production keys.
+> Add or remove badges so this list matches the Technologies section on your portfolio.
 
-Cloudflare Pages settings:
+## 🔄 How I work
 
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Set the Function secrets above, then test the live form after deployment.
+1. **Discover**: we talk through your goals, audience, and what needs to change.
+2. **Plan**: I shape the scope, approach, and next steps before building begins.
+3. **Develop**: I build the solution, share progress, and test across devices.
+4. **Deliver**: we launch with care and agree on handover or follow-up support.
 
-The `_headers` file sets security policy and cache headers. The CSP allows only the local site, Turnstile, and optional consented Plausible resources.
+## 📫 Let's work together
 
-## Search and launch checklist
+Tell me what you are building, improving, or trying to automate.
 
-- [ ] Confirm every `[CONFIRM]` item listed below and replace it in project/FAQ/config copy.
-- [ ] Set the exact Search Console verification value in `assets/site-config.json`.
-- [ ] Deploy and submit `<baseUrl>/sitemap.xml` in Google Search Console, using the exact origin configured in `assets/site-config.json`.
-- [ ] Check the Home, Projects, and CV OG cards in LinkedIn, WhatsApp, and Facebook preview tools.
-- [ ] Test the contact form and its direct-email fallback.
-- [ ] Test general and project-specific WhatsApp links on a phone.
-- [ ] Test at 320, 375, 768, 1024, 1440, and 1920 CSS pixels in light and dark themes.
-- [ ] Run Lighthouse on mobile for Home, Projects, and CV. The target is 95+ for Performance, Accessibility, Best Practices, and SEO. Record the actual report after deployment; no Lighthouse result is claimed here.
-- [ ] Keyboard-test the mobile navigation, project image lightbox, FAQ, form, theme switch, and skip link. Check reduced-motion behavior.
+- 🌐 Portfolio: [sowravhasan.pages.dev](https://sowravhasan.pages.dev/)
+- 📄 CV: [sowravhasan.pages.dev/cv](https://sowravhasan.pages.dev/cv/)
+- 💬 WhatsApp: [+880 1322 950072](https://wa.me/8801322950072)
+- 📧 Email: [sowravhasan101@gmail.com](mailto:sowravhasan101@gmail.com)
+- 💼 LinkedIn: [in/sowrav-hasan](https://www.linkedin.com/in/sowrav-hasan/)
+- 📸 Instagram: [@sowravhasan.dev](https://www.instagram.com/sowravhasan.dev/)
 
-### Items to confirm before launch
+<div align="center">
 
-1. Availability response window: `availability.responseTime` currently reads `[CONFIRM] hours`.
-2. American Green Solutions role: `[CONFIRM: design, development, SEO, content]`.
-3. American Green Solutions stack: `[CONFIRM]`.
-4. Libsys Inc role: `[CONFIRM]`.
-5. Libsys Inc specific technologies: `[CONFIRM: specific technologies]`.
-6. BD Bill Calculator JavaScript stack item: `[CONFIRM]`.
-7. BD CGPA Calculator stack: `[CONFIRM]`.
-8. Health Calculator Pro stack: `[CONFIRM]`.
-9. FAQ answer: `[CONFIRM: describe how you scope and price work.]`
-10. FAQ answer: `[CONFIRM: share a typical timeline or explain how you estimate one.]`
-11. FAQ answer: `[CONFIRM: name your preferred communication channels and response pattern.]`
-12. FAQ answer: `[CONFIRM: explain your revision process.]`
-13. FAQ answer: `[CONFIRM: describe available post-launch support.]`
-14. About section: `[CONFIRM: what are you currently working toward?]`
+⭐ If you like my work, feel free to star a repo or send me feedback on the portfolio!
 
-Project result rows are omitted until real outcomes are supplied. No client metrics or outcomes have been added.
-
-## Cross-site consistency checklist
-
-Report only. This portfolio update does not edit the five separate project websites.
-
-- Replace references to `sowravhasan.github.io` and `sowravhasan.vercel.app` with `https://sowravhasan.pages.dev/`.
-- Use LinkedIn `https://www.linkedin.com/in/sowrav-hasan/`.
-- Use Instagram `https://www.instagram.com/sowravhasan.dev/`.
-- Use email `sowravhasan101@gmail.com`.
-- Use WhatsApp `https://wa.me/8801322950072`.
-- Replace fixed footer years, including 2025 and 2026, with the current year generated automatically. The current year is 2026.
-
-## Audit of the starting portfolio
-
-- **Critical:** the old homepage and CV still presented Big City Diner and Projective Group as portfolio work, the sitemap linked to retired `/work/` routes, and the site lacked the requested five detailed project sections. Replaced that work with the five supplied projects and the `/projects/` page.
-- **Important:** identity links were blank, the WhatsApp and Instagram destinations were missing, the contact form could not be used without a configured Turnstile key and had no functional email-compose fallback, and the availability text was not a live local clock. Centralized identity data and added the fallback and live time display.
-- **Important:** the previous CV used `/cv.html`, the project details lived on multiple stale URLs, and page-specific Project and CV social images were absent. Added clean `/cv/`, `/projects/`, and `/privacy/` pages with page metadata and generated social images.
-- **Nice to have:** the existing neutral theme, typography, and accessible base styles were a good start. Added a consistent geometric identity, animated flow illustration, tech marquee, project filtering, scroll progress, focus-trapped mobile menu, scrollspy, reduced-motion handling, and keyboard-accessible image preview.
+</div>
