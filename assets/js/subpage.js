@@ -10,8 +10,6 @@ if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     link.textContent = email;
     link.hidden = false;
   });
-  const social = document.querySelector("#cv-social");
-  if (social) social.textContent = email;
 }
 
 for (const [key, label] of [["linkedin", "LinkedIn"], ["instagram", "Instagram"], ["whatsapp", "WhatsApp"]]) {
@@ -27,7 +25,8 @@ for (const [key, label] of [["linkedin", "LinkedIn"], ["instagram", "Instagram"]
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = label;
-    node.append(document.createTextNode(" · "), link);
+    if (node.childElementCount) node.append(document.createTextNode(" · "));
+    node.append(link);
   });
 }
 
