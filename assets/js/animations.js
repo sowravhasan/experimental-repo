@@ -352,6 +352,7 @@ function setupProjectAnimations() {
   projectMedia = gsap.matchMedia();
   projectMedia.add({
     desktop: "(min-width: 1024px) and (hover: hover) and (pointer: fine)",
+    mobile: "(max-width: 1023px)",
     reduced: "(prefers-reduced-motion: reduce)"
   }, (context) => {
     const cards = [...projectGrid.querySelectorAll(".project-card")];
