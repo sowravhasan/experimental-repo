@@ -12,7 +12,6 @@ const projectGrid = document.querySelector("#project-grid");
 const serviceGrid = document.querySelector("#service-grid");
 const skillsList = document.querySelector("#skills-list");
 const form = document.querySelector(".contact-form");
-let revealObserver;
 let turnstileReady = false;
 
 function isHttpUrl(value) {
@@ -103,7 +102,7 @@ function renderProjects(filter = "all") {
       });
     });
   }
-  observeReveals(projectGrid);
+  window.refreshPortfolioAnimations?.(projectGrid);
 }
 
 function renderServices() {
@@ -124,7 +123,7 @@ function renderServices() {
     });
   });
   configureWhatsApp();
-  observeReveals(serviceGrid);
+  window.refreshPortfolioAnimations?.(serviceGrid);
 }
 
 function renderSkills() {
@@ -264,24 +263,6 @@ function configureAnalytics() {
   });
 }
 
-function observeReveals(root = document) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-    root.querySelectorAll(".reveal").forEach((item) => item.classList.add("is-visible"));
-    return;
-  }
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: "0px 0px -32px 0px" });
-  }
-  root.querySelectorAll(".reveal:not(.is-visible)").forEach((item) => revealObserver.observe(item));
-}
-
 renderProjects();
 setThemeImageMode(document.documentElement.dataset.theme === "dark", { immediate: true });
 const configResponse = await fetch("/assets/site-config.json");
@@ -301,7 +282,8 @@ configureTurnstile();
 configureAnalytics();
 updateLocalTime();
 window.setInterval(updateLocalTime, 60_000);
-observeReveals();
+document.documentElement.dataset.portfolioContentReady = "true";
+window.dispatchEvent(new Event("portfolio:content-ready"));
 
 document.querySelectorAll(".filter-button").forEach((button) => {
   button.addEventListener("click", () => {
@@ -336,6 +318,7 @@ function closeMenu(returnFocus = false) {
   menuToggle.setAttribute("aria-label", "Open navigation");
   primaryNav.classList.remove("is-open");
   document.body.classList.remove("menu-open");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) window.portfolioLenis?.start();
   if (returnFocus) menuToggle.focus();
 }
 menuToggle.addEventListener("click", () => {
@@ -344,6 +327,8 @@ menuToggle.addEventListener("click", () => {
   menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   primaryNav.classList.toggle("is-open", open);
   document.body.classList.toggle("menu-open", open);
+  if (open) window.portfolioLenis?.stop();
+  else if (!matchMedia("(prefers-reduced-motion: reduce)").matches) window.portfolioLenis?.start();
   if (open) window.setTimeout(() => {
     if (primaryNav.classList.contains("is-open")) primaryNav.querySelector("a")?.focus();
   }, 0);
@@ -381,8 +366,6 @@ if ("IntersectionObserver" in window) {
 }
 
 const header = document.querySelector(".site-header");
-const heroVisual = document.querySelector(".hero-art");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let previousScroll = window.scrollY;
 window.addEventListener("scroll", () => {
   const currentScroll = window.scrollY;
@@ -391,24 +374,7 @@ window.addEventListener("scroll", () => {
   previousScroll = currentScroll;
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   document.querySelector("#scroll-progress").style.transform = `scaleX(${scrollable > 0 ? currentScroll / scrollable : 0})`;
-  if (!reducedMotion && heroVisual && currentScroll < window.innerHeight) {
-    heroVisual.style.setProperty("--parallax-offset", `${Math.max(-14, -currentScroll * 0.035)}px`);
-  }
 }, { passive: true });
-
-if (!reducedMotion && heroVisual && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  heroVisual.addEventListener("pointermove", (event) => {
-    const bounds = heroVisual.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    heroVisual.style.setProperty("--tilt-x", `${-y * 2}deg`);
-    heroVisual.style.setProperty("--tilt-y", `${x * 2}deg`);
-  });
-  heroVisual.addEventListener("pointerleave", () => {
-    heroVisual.style.removeProperty("--tilt-x");
-    heroVisual.style.removeProperty("--tilt-y");
-  });
-}
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 document.querySelector(".copy-email").addEventListener("click", async () => {

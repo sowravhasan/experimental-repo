@@ -258,9 +258,10 @@ for (const file of await findHtml(output)) {
   html = html.replace(/<meta\s+property=["']og:image:alt["'][^>]*>/i, `<meta property="og:image:alt" content="${imageAlt}">`);
   html = html.replace(/<meta\s+name=["']twitter:image:alt["'][^>]*>/i, `<meta name="twitter:image:alt" content="${imageAlt}">`);
   html = html.replace("</head>", `  <meta name="author" content="${escapeHtml(config.name)}">\n  <meta property="og:site_name" content="${escapeHtml(config.name)}">\n</head>`);
-  html = html.replace(/<meta\s+name=["']google-site-verification["'][^>]*>/i, config.searchConsoleVerification
-    ? `<meta name="google-site-verification" content="${escapeHtml(config.searchConsoleVerification)}">`
-    : "");
+  if (config.searchConsoleVerification?.trim()) {
+    html = html.replace(/<meta\s+name=["']google-site-verification["'][^>]*>/i,
+      `<meta name="google-site-verification" content="${escapeHtml(config.searchConsoleVerification.trim())}">`);
+  }
   const schema = JSON.stringify(getSchemas(pathname)).replaceAll("<", "\\u003c");
   html = html.replace(/<script type="application\/ld\+json" id="site-schema">[\s\S]*?<\/script>/i, `<script type="application/ld+json" id="site-schema">${schema}</script>`);
   const title = html.match(/<title>([^<]*)<\/title>/i)?.[1] || "";
