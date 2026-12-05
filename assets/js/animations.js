@@ -1,6 +1,11 @@
 const gsap = window.gsap;
 const ScrollTrigger = window.ScrollTrigger;
 const projectGrid = document.querySelector("#project-grid");
+const animationMedia = {
+  desktop: "(min-width: 1024px) and (hover: hover) and (pointer: fine)",
+  mobile: "(max-width: 1023px), (hover: none), (pointer: coarse)",
+  reduced: "(prefers-reduced-motion: reduce)"
+};
 let initialized = false;
 let projectMedia;
 let lenis;
@@ -311,11 +316,7 @@ function setupPageAnimations() {
 
   gsap.context(() => {
     const media = gsap.matchMedia();
-    media.add({
-      desktop: "(min-width: 1024px) and (hover: hover) and (pointer: fine)",
-      mobile: "(max-width: 1023px)",
-      reduced: "(prefers-reduced-motion: reduce)"
-    }, (context) => {
+    media.add(animationMedia, (context) => {
       const { desktop, reduced } = context.conditions;
       if (reduced) {
         showStaticContent();
@@ -350,11 +351,7 @@ function setupProjectAnimations() {
   if (!initialized || !projectGrid || !gsap || !ScrollTrigger) return;
   projectMedia?.revert();
   projectMedia = gsap.matchMedia();
-  projectMedia.add({
-    desktop: "(min-width: 1024px) and (hover: hover) and (pointer: fine)",
-    mobile: "(max-width: 1023px)",
-    reduced: "(prefers-reduced-motion: reduce)"
-  }, (context) => {
+  projectMedia.add(animationMedia, (context) => {
     const cards = [...projectGrid.querySelectorAll(".project-card")];
     const removeListeners = [];
     const { desktop, reduced } = context.conditions;
