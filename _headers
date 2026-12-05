@@ -9,20 +9,5 @@
 /assets/*
   Cache-Control: public, max-age=2592000
 
-/favicon.svg
-  Cache-Control: public, max-age=2592000
-
-/favicon.ico
-  Cache-Control: public, max-age=2592000
-
-/icon-192.png
-  Cache-Control: public, max-age=2592000
-
-/icon-512.png
-  Cache-Control: public, max-age=2592000
-
-/apple-touch-icon.png
-  Cache-Control: public, max-age=2592000
-
 /site.webmanifest
   Cache-Control: public, max-age=86400

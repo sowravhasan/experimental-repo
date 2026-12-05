@@ -17,13 +17,16 @@ test("renders a navigation link and detail section for every project", () => {
   }
 });
 
-test("project pictures include a dark source while retaining the light image sources", () => {
+test("project pictures include responsive optimized sources for both themes", () => {
   const picture = projectPicture(projects[0]);
 
-  assert.ok(picture.includes(`data-theme-source="dark" type="image/png"`));
-  assert.ok(picture.includes(`srcset="${projects[0].darkImage}"`));
+  assert.ok(picture.includes(`data-theme-source="dark" type="image/avif"`));
+  assert.ok(picture.includes(`data-theme-source="dark" type="image/webp"`));
+  assert.ok(picture.includes(`${projects[0].darkImageBase}-600.avif 600w`));
+  assert.ok(picture.includes(`${projects[0].darkImageBase}-1200.webp 1200w`));
   assert.ok(picture.includes(`data-theme-source="light" type="image/avif"`));
   assert.ok(picture.includes(`data-theme-source="light" type="image/webp"`));
+  assert.ok(picture.includes(`data-theme-dark-src="${projects[0].darkImage}"`));
 });
 
 test("escapes project content before rendering it into HTML", () => {

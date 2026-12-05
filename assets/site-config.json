@@ -19,8 +19,13 @@
   "features": {
     "portrait": {
       "enabled": true,
-      "src": "/assets/images/headshot.png",
-      "darkSrc": "/assets/images/dark%20theme%20images/headshot-glow-dark-portrait.webp",
+      "src": "/assets/images/headshot-900.webp",
+      "fallbackSrc": "/assets/images/headshot.jpg",
+      "lightAvifSrcset": "/assets/images/headshot-450.avif 450w, /assets/images/headshot-900.avif 900w",
+      "lightWebpSrcset": "/assets/images/headshot-450.webp 450w, /assets/images/headshot-900.webp 900w",
+      "darkSrc": "/assets/images/dark%20theme%20images/headshot-glow-dark-portrait-900.webp",
+      "darkAvifSrcset": "/assets/images/dark%20theme%20images/headshot-glow-dark-portrait-450.avif 450w, /assets/images/dark%20theme%20images/headshot-glow-dark-portrait-900.avif 900w",
+      "darkWebpSrcset": "/assets/images/dark%20theme%20images/headshot-glow-dark-portrait-450.webp 450w, /assets/images/dark%20theme%20images/headshot-glow-dark-portrait-900.webp 900w",
       "alt": "Sowrav Hasan wearing a dark suit and tie."
     },
     "currentFocus": {
@@ -35,6 +40,6 @@
     "provider": "plausible",
     "domain": ""
   },
-  "ogImage": "/assets/images/og-image.png",
+  "ogImage": "/assets/images/og/og-image.jpg",
   "accentColor": "#16845B"
 }

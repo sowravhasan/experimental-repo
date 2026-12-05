@@ -14,7 +14,7 @@ const parsedBaseUrl = new URL(baseUrl);
 if (parsedBaseUrl.protocol !== "https:" || parsedBaseUrl.origin !== baseUrl) {
   throw new Error("site-config.json baseUrl must be an HTTPS origin without a trailing path.");
 }
-const configuredOgUrl = new URL(config.ogImage || "/assets/images/og-image.png", `${baseUrl}/`);
+const configuredOgUrl = new URL(config.ogImage || "/assets/images/og/og-image.jpg", `${baseUrl}/`);
 if (configuredOgUrl.origin !== baseUrl) {
   throw new Error("site-config.json ogImage must use the configured site origin.");
 }
@@ -198,34 +198,63 @@ function pagePath(file) {
 }
 
 function imageForPage(pathname) {
-  if (pathname === "/projects/") return "/assets/images/projects-og.png";
-  if (pathname === "/cv/") return "/assets/images/cv-og.png";
+  if (pathname === "/projects/") return "/assets/images/og/projects-og.jpg";
+  if (pathname === "/cv/") return "/assets/images/og/cv-og.jpg";
+  if (pathname === "/privacy/") return "/assets/images/og/privacy-og.jpg";
   return configuredOgUrl.pathname;
 }
 
 function imageAltForPage(pathname) {
   if (pathname === "/projects/") return "Selected web development projects by Sowrav Hasan";
   if (pathname === "/cv/") return "Sowrav Hasan's CV and web development profile";
+  if (pathname === "/privacy/") return "Privacy note from Sowrav Hasan";
   return `${config.name}, ${config.headline}`;
 }
 
 const requiredAssets = [
-  "favicon.svg", "favicon.ico", "site.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
-  "assets/images/og-image.png", "assets/images/projects-og.png", "assets/images/cv-og.png",
+  "assets/images/icon/favicon.ico",
+  "assets/images/icon/favicon-16x16.png",
+  "assets/images/icon/favicon-32x32.png",
+  "assets/images/icon/favicon-48x48.png",
+  "assets/images/icon/apple-touch-icon.png",
+  "assets/images/icon/icon-192.png",
+  "assets/images/icon/icon-512.png",
+  "assets/images/icon/icon-maskable-192.png",
+  "assets/images/icon/icon-maskable-512.png",
+  "assets/images/headshot.jpg",
+  "assets/images/headshot-450.avif",
+  "assets/images/headshot-450.webp",
+  "assets/images/headshot-900.avif",
+  "assets/images/headshot-900.webp",
+  "assets/images/dark theme images/headshot-glow-dark-portrait-450.avif",
+  "assets/images/dark theme images/headshot-glow-dark-portrait-450.webp",
+  "assets/images/dark theme images/headshot-glow-dark-portrait-900.avif",
+  "assets/images/dark theme images/headshot-glow-dark-portrait-900.webp",
+  "assets/images/og/og-image.jpg",
+  "assets/images/og/projects-og.jpg",
+  "assets/images/og/cv-og.jpg",
+  "assets/images/og/privacy-og.jpg",
+  "assets/images/social-preview-template/facebook.webp",
+  "assets/images/social-preview-template/instagram.webp",
+  "assets/images/social-preview-template/linkedin.webp",
+  "assets/images/social-preview-template/x.webp",
+  "site.webmanifest",
   "assets/fonts/inter-latin-variable.woff2", "assets/fonts/space-grotesk-latin-variable.woff2",
   ...projects.flatMap((project) => [600, 1200].flatMap((width) => [
     `${project.imageBase}-${width}.avif`,
-    `${project.imageBase}-${width}.webp`
+    `${project.imageBase}-${width}.webp`,
+    `${decodeURIComponent(project.darkImageBase.slice(1))}-${width}.avif`,
+    `${decodeURIComponent(project.darkImageBase.slice(1))}-${width}.webp`
   ]))
 ];
 for (const asset of requiredAssets) {
   try { await access(path.join(root, asset)); }
-  catch { throw new Error(`Missing generated asset ${asset}. Run npm run generate:assets before building.`); }
+  catch { throw new Error(`Missing required site asset ${asset}.`); }
 }
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-for (const item of ["index.html", "404.html", "cv", "projects", "privacy", "assets", "favicon.svg", "favicon.ico", "site.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "robots.txt", "_headers"]) {
+for (const item of ["index.html", "404.html", "cv", "projects", "privacy", "assets", "site.webmanifest", "robots.txt", "_headers"]) {
   try { await cp(path.join(root, item), path.join(output, item), { recursive: true }); }
   catch (error) { if (error.code !== "ENOENT") throw error; }
 }

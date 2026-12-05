@@ -9,10 +9,11 @@ function escapeHtml(value) {
 
 export function projectPicture(project, sizes = "(max-width: 760px) 100vw, 75vw") {
   return `<picture>
-    <source data-theme-source="dark" type="image/png" media="not all" srcset="${escapeHtml(project.darkImage)}">
+    <source data-theme-source="dark" type="image/avif" media="not all" srcset="${escapeHtml(project.darkImageBase)}-600.avif 600w, ${escapeHtml(project.darkImageBase)}-1200.avif 1200w" sizes="${escapeHtml(sizes)}">
+    <source data-theme-source="dark" type="image/webp" media="not all" srcset="${escapeHtml(project.darkImageBase)}-600.webp 600w, ${escapeHtml(project.darkImageBase)}-1200.webp 1200w" sizes="${escapeHtml(sizes)}">
     <source data-theme-source="light" type="image/avif" media="all" srcset="${escapeHtml(project.imageBase)}-600.avif 600w, ${escapeHtml(project.imageBase)}-1200.avif 1200w" sizes="${escapeHtml(sizes)}">
     <source data-theme-source="light" type="image/webp" media="all" srcset="${escapeHtml(project.imageBase)}-600.webp 600w, ${escapeHtml(project.imageBase)}-1200.webp 1200w" sizes="${escapeHtml(sizes)}">
-    <img src="${escapeHtml(project.image)}" data-theme-light-src="${escapeHtml(project.image)}" data-theme-dark-src="${escapeHtml(project.darkImage)}" width="1200" height="750" loading="lazy" decoding="async" alt="${escapeHtml(project.alt)}">
+    <img src="${escapeHtml(project.image)}" data-theme-light-src="${escapeHtml(project.imageBase)}-1200.webp" data-theme-dark-src="${escapeHtml(project.darkImage)}" width="1200" height="750" loading="lazy" decoding="async" alt="${escapeHtml(project.alt)}">
   </picture>`;
 }
 

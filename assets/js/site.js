@@ -148,17 +148,30 @@ function configureContact() {
   if (portrait?.enabled && portrait.src?.trim()) {
     const image = portraitFigure.querySelector("img");
     const picture = image.parentElement;
-    const lightSource = picture.querySelector('source[data-theme-source="light"]');
-    const darkSource = picture.querySelector('source[data-theme-source="dark"]');
-    lightSource.srcset = portrait.src.trim();
+    const lightAvifSource = picture.querySelector('source[data-theme-source="light"][type="image/avif"]');
+    const lightWebpSource = picture.querySelector('source[data-theme-source="light"][type="image/webp"]');
+    const darkAvifSource = picture.querySelector('source[data-theme-source="dark"][type="image/avif"]');
+    const darkWebpSource = picture.querySelector('source[data-theme-source="dark"][type="image/webp"]');
+    if (portrait.lightAvifSrcset?.trim()) {
+      lightAvifSource.srcset = portrait.lightAvifSrcset.trim();
+    } else {
+      lightAvifSource.remove();
+    }
+    lightWebpSource.srcset = portrait.lightWebpSrcset?.trim() || portrait.src.trim();
     image.dataset.themeLightSrc = portrait.src.trim();
-    image.src = portrait.src.trim();
+    image.src = portrait.fallbackSrc?.trim() || portrait.src.trim();
     image.alt = portrait.alt?.trim() || "Portrait of Sowrav Hasan";
     if (portrait.darkSrc?.trim()) {
-      darkSource.srcset = portrait.darkSrc.trim();
+      if (portrait.darkAvifSrcset?.trim()) {
+        darkAvifSource.srcset = portrait.darkAvifSrcset.trim();
+      } else {
+        darkAvifSource.remove();
+      }
+      darkWebpSource.srcset = portrait.darkWebpSrcset?.trim() || portrait.darkSrc.trim();
       image.dataset.themeDarkSrc = portrait.darkSrc.trim();
     } else {
-      darkSource.remove();
+      darkAvifSource.remove();
+      darkWebpSource.remove();
     }
     portraitFigure.hidden = false;
   }
