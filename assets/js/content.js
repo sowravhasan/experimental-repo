@@ -132,6 +132,34 @@ export const projects = [
       "Clearly states that the tools are informational and do not replace advice from a qualified healthcare provider."
     ],
     role: "End-to-end product design and development."
+  },
+  {
+    slug: "pixira",
+    title: "Pixira",
+    category: "tools",
+    categoryLabel: "Tool",
+    cardLine: "A free, private image converter, compressor, upscaler and background remover that runs entirely in the browser.",
+    image: "/assets/images/projects/06-pixira.png",
+    imageBase: "/assets/images/projects/06-pixira",
+    darkImage: "/assets/images/dark%20theme%20images/06-pixira-dark-1200.webp",
+    darkImageBase: "/assets/images/dark%20theme%20images/06-pixira-dark",
+    alt: "Pixira image studio showing the drop zone with Convert, Compress and Enhance tabs.",
+    liveUrl: "https://pixira.pages.dev/",
+    tags: ["Image tools", "Privacy-first", "Browser-based"],
+    overview: "Pixira is a browser-based image studio for converting, compressing, enhancing and cutting out backgrounds. Everything runs on the visitor's device, with no upload server, no sign-up and no watermark. I designed and built it as a fast, private alternative to server-upload image tools.",
+    projectGoal: "Most online image tools upload files to a server, ask for an account for batches, or add watermarks on free plans. Pixira gives people a small, correctly formatted image quickly, without their files ever leaving the device.",
+    targetAudience: "Bloggers, sellers, developers and job applicants who need images converted, compressed to an exact size, enhanced, or cut out — quickly and privately.",
+    visitorJourney: "A simple three-step flow: add images, choose Convert, Compress or Enhance, then download. Batches of up to 50 files finish with one ZIP download, and dedicated guides cover high-intent searches such as PNG to WebP, HEIC to JPG, and compressing an image to 100KB.",
+    deliveryFocus: "A warm paper-toned interface with a serif display face and one red accent. Privacy is the core promise: files stay on the device, there is no upload wait, and the size saved is shown as files finish — free, with no sign-up and no watermark.",
+    whatItDoes: [
+      "Convert: PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO and HEIC input, with PNG, JPG, WebP, GIF, ICO, BMP, AVIF and SVG-image output.",
+      "Compress: smaller files at high visual quality, with exact KB targets such as 50 KB, 100 KB and 200 KB, or a custom target.",
+      "Enhance: 2x and 3x upscaling with sharpening for clearer output.",
+      "Remove background: transparent PNG cutouts, processed on-device.",
+      "Batch: up to 50 files at 50 MB each, with one ZIP download.",
+      "Presets for web, email, favicon and max-quality, plus dedicated landing pages and guides."
+    ],
+    role: "End-to-end product design and development."
   }
 ];
 

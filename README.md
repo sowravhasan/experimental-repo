@@ -53,6 +53,7 @@ Corporate websites and browser-based tools, each designed around a clear visitor
 | BD Bill Calculator | [bdbillcalculator.netlify.app](https://bdbillcalculator.netlify.app/) |
 | BD CGPA Calculator | [bdcgpacalculator.netlify.app](https://bdcgpacalculator.netlify.app/) |
 | Health Calculator Pro | [healthcalcpro.netlify.app](https://healthcalcpro.netlify.app/) |
+| Pixira | [pixira.pages.dev](https://pixira.pages.dev/) |
 
 👉 See all project details on my [portfolio](https://sowravhasan.pages.dev/projects/).
 
